@@ -1,4 +1,5 @@
 import { cart } from "./cart-store.js";
+import { urlSlug } from "./url-slugs.mjs";
 import { calculateComboPrice } from "../functions/lib/pricing.js";
 window.azraCart = cart;
 
@@ -272,6 +273,8 @@ function mountDesktop(root) {
       }
 
       function orderProductNow(index) {
+        const target = products[index];
+        if (target) { location.assign(`/products/${urlSlug(target.id)}`); return; }
         const p = products[index]; const size = Number(productSizes[index].replace(/ml/i, ""));
         if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
         window.azraCart.addProduct(p.id, size, 1); window.location.assign("/checkout/");
@@ -405,6 +408,8 @@ function mountDesktop(root) {
       }
 
       function openQuickView(index) {
+        const target = products[index];
+        if (target) { location.assign(`/products/${urlSlug(target.id)}`); return; }
         quickViewAdding = false;
         currentQvIndex = index;
         if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index);qvThumbIndex=products[index].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[index].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[index].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
@@ -899,6 +904,8 @@ function mountMobile(root) {
       }
 
       function orderProductNow(index) {
+        const target = products[index];
+        if (target) { location.assign(`/products/${urlSlug(target.id)}`); return; }
         const p = products[index]; const size = Number(productSizes[index].replace(/ml/i, ""));
         if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
         window.azraCart.addProduct(p.id, size, 1); window.location.assign("/checkout/");
@@ -947,7 +954,7 @@ function mountMobile(root) {
           </div>
           <div class="grid grid-cols-2 gap-gutter-sm">
             <button type="button" onclick="window.azraMobile.openQuickView(${idx})" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface">
-              ${currentLang === "en" ? "Quick View" : "বিস্তারিত"}
+              ${currentLang === "en" ? "View product" : "বিস্তারিত"}
             </button>
             <button type="button" onclick="window.azraMobile.orderProductNow(${idx})" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
               ${currentLang === "en" ? "Order Now" : "এখনই অর্ডার"}
@@ -1038,6 +1045,8 @@ function mountMobile(root) {
       }
 
       function openQuickView(index) {
+        const target = products[index];
+        if (target) { location.assign(`/products/${urlSlug(target.id)}`); return; }
         quickViewAdding = false;
         currentQvIndex = index;
         if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index);qvThumbIndex=products[index].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[index].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[index].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}

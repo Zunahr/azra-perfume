@@ -113,6 +113,7 @@ ${compiledLayouts.map((layout) => layout.markup).join("\n")}
 `;
 
 const scopedScript = `import { cart } from "./cart-store.js";
+import { urlSlug } from "./url-slugs.mjs";
 import { calculateComboPrice } from "../functions/lib/pricing.js";
 window.azraCart = cart;
 
