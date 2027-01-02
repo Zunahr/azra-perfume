@@ -117,7 +117,7 @@ await writeFile("products/index.html", `<!doctype html>
 <body class="bg-env-ivory text-light-on-surface">
 <header class="border-b border-light-outline-variant"><div class="max-w-[1280px] mx-auto px-gutter-md py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"><a class="font-headline text-headline-sm tracking-widest" href="/">AZRA</a><nav aria-label="Primary" class="flex gap-gutter-lg">${nav}</nav></div></header>
 <main class="max-w-[1280px] mx-auto px-gutter-md py-section">
-<div class="text-center max-w-[560px] mx-auto mb-section"><h1 class="font-display text-display-lg-mobile md:text-display-md mb-gutter-md">The Fragrance Collection</h1><p class="font-body text-body-lg text-light-on-surface-variant">Five perfumes, each in 6ml and 10ml. Cash on delivery. Delivery charge is extra and confirmed by phone.</p></div>
+<div class="text-center max-w-[560px] mx-auto mb-section"><h1 class="font-display text-display-lg-mobile md:text-display-md mb-gutter-md">The Fragrance Collection</h1><p class="font-body text-body-lg text-light-on-surface-variant">Five perfumes, each in 6ml and 10ml. Cash on delivery. Delivery: Tk 60 inside Chittagong, Tk 120 outside.</p></div>
 <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg">
 ${cards}
 </ul>

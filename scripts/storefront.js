@@ -117,7 +117,7 @@ function mountDesktop(root) {
             "Choose Website Checkout to review your items and submit your order. WhatsApp remains available for help where enabled.",
           faq2_q: "Are delivery charges included in the listed prices?",
           faq2_a:
-            "No. Delivery charge is extra and confirmed by phone.",
+            "Delivery is extra: Tk 60 inside Chittagong and Tk 120 outside. It takes 1-3 days in Chittagong and 2-5 days outside. If a bottle arrives damaged, leaking or wrong, tell us within 24 hours with a photo or video and we will replace it free.",
           faq3_q: "Can I mix any fragrances in Pick Any 2 or Pick Any 3?",
           faq3_a:
             "Yes. Choose distinct fragrances and a size for each bottle. The set total updates from the selected variants.",
@@ -195,7 +195,7 @@ function mountDesktop(root) {
             "ওয়েবসাইট চেকআউটে আইটেম যাচাই করে অর্ডার দিন। প্রয়োজনে WhatsApp-এ সাহায্য নিতে পারেন।",
           faq2_q: "উল্লিখিত মূল্যে কি ডেলিভারি চার্জ অন্তর্ভুক্ত?",
           faq2_a:
-            "না। ডেলিভারি চার্জ আলাদা এবং ফোনে নিশ্চিত করা হবে।",
+            "ডেলিভারি চার্জ আলাদা: চট্টগ্রামের ভেতরে ৬০ টাকা, বাইরে ১২০ টাকা। চট্টগ্রামে ১-৩ দিন, বাইরে ২-৫ দিন লাগে। বোতল ভাঙা, লিক করা বা ভুল হলে ২৪ ঘণ্টার মধ্যে ছবি বা ভিডিওসহ জানান, আমরা বিনামূল্যে বদলে দেব।",
           faq3_q: "Pick Any 2 বা Pick Any 3-এ কি যেকোনো সুগন্ধি মেশানো যাবে?",
           faq3_a:
             "হ্যাঁ। প্রতিটি বোতলের আলাদা সাইজ বেছে নিন; নির্বাচিত ভ্যারিয়েন্ট অনুযায়ী মোট মূল্য হিসাব হবে।",
@@ -826,7 +826,7 @@ function mountMobile(root) {
             "Website Checkout is the primary way to place an order. WhatsApp is available for help where enabled.",
           faq2_q: "Are delivery charges included?",
           faq2_a:
-            "No. Delivery charge is extra and confirmed by phone.",
+            "Delivery is extra: Tk 60 inside Chittagong and Tk 120 outside. It takes 1-3 days in Chittagong and 2-5 days outside. If a bottle arrives damaged, leaking or wrong, tell us within 24 hours with a photo or video and we will replace it free.",
           invite_title:
             "Choose the scent that fits your quietest or brightest moments.",
           invite_cta: "Message on WhatsApp",
@@ -883,7 +883,7 @@ function mountMobile(root) {
             "ওয়েবসাইট চেকআউটে আইটেম যাচাই করে অর্ডার দিন। প্রয়োজনে WhatsApp-এ সাহায্য নিতে পারেন।",
           faq2_q: "ডেলিভারি চার্জ কি অন্তর্ভুক্ত?",
           faq2_a:
-            "না। ডেলিভারি চার্জ আলাদা এবং ফোনে নিশ্চিত করা হবে।",
+            "ডেলিভারি চার্জ আলাদা: চট্টগ্রামের ভেতরে ৬০ টাকা, বাইরে ১২০ টাকা। চট্টগ্রামে ১-৩ দিন, বাইরে ২-৫ দিন লাগে। বোতল ভাঙা, লিক করা বা ভুল হলে ২৪ ঘণ্টার মধ্যে ছবি বা ভিডিওসহ জানান, আমরা বিনামূল্যে বদলে দেব।",
           invite_title: "আপনার প্রতিটি বিশেষ মুহূর্তের জন্য সঠিক সুগন্ধিটি বেছে নিন।",
           invite_cta: "হোয়াটসঅ্যাপে মেসেজ করুন",
           footer_note: "পাঁচটি সুগন্ধি ৬ ও ১০ মিলি সাইজে পাওয়া যায়। ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে।",
