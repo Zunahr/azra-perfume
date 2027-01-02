@@ -69,3 +69,12 @@ h2 { font: 400 28px Georgia, serif; margin: 0 0 22px; }
 .checkout-combos label { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; }
 .checkout-combos label input { width: 18px; height: 18px; margin: 0; }
 .checkout-combos label select { margin-left: auto; border: 1px solid #bbb8ad; background: #fff; padding: 5px 7px; color: inherit; }
+.checkout-main { display: grid; gap: 24px; min-width: 0; }
+.checkout-grid .checkout-main > .checkout-panel { position: static; background: #fffefa; margin: 0; }
+.checkout-grid .checkout-main > .checkout-add-more { background: #faf4e8; }
+.checkout-summary { position: sticky; top: 20px; display: grid; gap: 12px; background: #ede8de; }
+.checkout-summary h2 { margin: 0; }
+.checkout-summary .checkout-total { margin: 0; }
+.checkout-total div:nth-child(3) { border-top: 1px solid #c9c5b8; padding-top: 12px; font: 400 28px Gelasio, Georgia, serif; }
+@media (min-width: 900px) { .checkout-combos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .checkout-summary { position: static; } }
