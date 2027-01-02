@@ -42,6 +42,7 @@ export default defineConfig({
         storefront: resolve("index.html"),
         checkout: resolve("checkout/index.html"),
         admin: resolve("admin/index.html"),
+        products: resolve("products/index.html"),
         orientalOud: resolve("products/oriental-oud/index.html"),
         oudNoor: resolve("products/oud-noor/index.html"),
         roseMilk: resolve("products/rose-milk/index.html"),

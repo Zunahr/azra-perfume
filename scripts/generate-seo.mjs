@@ -52,7 +52,7 @@ home = home.replace("  <title>", `  ${homeJson}\n  <title>`);
 home = home.replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="Explore five independent AZRA inspired spray fragrances in 6ml and 10ml sizes. Compare current prices, check availability and order through website checkout."');
 home = home.replace(/<title>[^<]*<\/title>/, "<title>AZRA Perfume Bangladesh | 6ml & 10ml Sprays from Tk 449</title>");
 // Crawlable links to product pages and the journal (shown on desktop and mobile).
-const links = catalogue.products.map((p) => `<a href="/products/${p.id}">${p.name.en}</a>`).concat('<a href="/journal/">Journal</a>').join("\n");
+const links = catalogue.products.map((p) => `<a href="/products/${p.id}">${p.name.en}</a>`).concat('<a href="/products/">All perfumes</a>', '<a href="/journal/">Journal</a>').join("\n");
 home = home.replace(/<nav data-seo-links[\s\S]*?<\/nav>\n?/, "");
 home = home.replace("</body>", `<nav data-seo-links aria-label="All fragrances" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:2rem 1rem;text-decoration:underline">\n${links}\n</nav>\n</body>`);
 await writeFile("index.html", home);
@@ -83,6 +83,54 @@ for (const path of ["checkout/index.html", "admin/index.html"]) {
   if (!/<meta[^>]+name=["']robots["']/.test(html)) html = html.replace("</head>", '<meta name="robots" content="noindex,nofollow"></head>');
   await writeFile(path, html);
 }
+// All-perfumes page (/products/), built from the catalogue so names and prices match everywhere.
+const cardCopy = {
+  "oriental-oud": "Warm, spicy dark oud over amber and smoky woods.",
+  "oud-noor": "Soft oud with orange blossom, plum and musk.",
+  "rose-milk": "Soft rose petals and milky vanilla cream.",
+  "hugo-boss": "Dry sage and bergamot over cedar and musk.",
+  "dolce-vita": "Bergamot, neroli and jasmine with amber and vanilla."
+};
+const price = (p, size) => `Tk ${p.variants.find((v) => v.sizeMl === size).priceBdt.toLocaleString("en-US")}`;
+const cards = catalogue.products.map((p, i) => `<li class="${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}"><a href="/products/${p.id}" class="h-full flex flex-col gap-gutter-md p-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-sm hover:border-light-primary">
+<img src="/assets/products/${p.id}/${p.id}-pair.webp" alt="${p.name.en} 6ml and 10ml bottles" class="w-full aspect-[4/3] object-cover" ${i < 2 ? "" : 'loading="lazy"'}>
+<h2 class="font-headline text-headline-md" style="font-size:24px;line-height:30px">${p.name.en}</h2>
+<p class="font-body text-body-md text-light-on-surface-variant flex-1">${cardCopy[p.id]}</p>
+<p class="font-mono text-mono-sm border-t border-light-outline-variant pt-gutter-md">6ml · ${price(p, 6)} &nbsp; | &nbsp; 10ml · ${price(p, 10)}</p>
+<span class="text-center py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg">View &amp; order</span>
+</a></li>`).join("\n");
+const listUrl = "https://azraperfume.com/products/";
+const listTitle = "All AZRA Perfumes, 6ml & 10ml | Price in Bangladesh";
+const listDescription = "See all five AZRA perfumes: Oriental Oud, Oud Noor, Rose Milk, Sage Reserve and Golden Reverie. 6ml and 10ml sprays with prices.";
+const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: listTitle, url: listUrl, mainEntity: { "@type": "ItemList", itemListElement: catalogue.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name.en, url: `https://azraperfume.com/products/${p.id}` })) } };
+const nav = [["Shop", "/products/"], ["Combos", "/#combos"], ["About", "/#about"], ["Journal", "/journal/"]].map(([n, h]) => `<a class="font-body text-label-lg" href="${h}">${n}</a>`).join("");
+await writeFile("products/index.html", `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${listTitle.replace("&", "&amp;")}</title>
+<meta name="description" content="${listDescription}">
+<link rel="canonical" href="${listUrl}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500&amp;family=Commissioner:wght@400;500&amp;family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+<link href="/assets/site.css" rel="stylesheet">
+<script type="application/ld+json">${escapeJson(listSchema)}</script></head>
+<body class="bg-env-ivory text-light-on-surface">
+<header class="border-b border-light-outline-variant"><div class="max-w-[1280px] mx-auto px-gutter-md py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"><a class="font-headline text-headline-sm tracking-widest" href="/">AZRA</a><nav aria-label="Primary" class="flex gap-gutter-lg">${nav}</nav></div></header>
+<main class="max-w-[1280px] mx-auto px-gutter-md py-section">
+<div class="text-center max-w-[560px] mx-auto mb-section"><h1 class="font-display text-display-lg-mobile md:text-display-md mb-gutter-md">The Fragrance Collection</h1><p class="font-body text-body-lg text-light-on-surface-variant">Five perfumes, each in 6ml and 10ml. Cash on delivery. Delivery charge is extra and confirmed by phone.</p></div>
+<ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg">
+${cards}
+</ul>
+<p class="text-center mt-section"><a class="underline font-label text-label-lg" href="/journal/">Read the fragrance journal</a></p>
+</main>
+<footer class="border-t border-light-outline-variant py-gutter-lg text-center font-body text-label-md">AZRA Perfume · 6ml and 10ml sprays</footer>
+</body></html>
+`);
+
+// "Shop" opens the all-perfumes page on the homepage and product pages.
+for (const path of ["index.html", ...catalogue.products.map((p) => `products/${p.id}/index.html`)]) {
+  const html = await readFile(path, "utf8");
+  await writeFile(path, html.replace(/<a [^>]*data-i18n="nav_shop"[^>]*>/g, (tag) => tag.replace(/href="[^"]*"/, 'href="/products/"')));
+}
 const { articles } = await import("./journal-content.mjs");
-const urls = ["https://azraperfume.com/", ...catalogue.products.map((product) => `https://azraperfume.com/products/${product.id}`), "https://azraperfume.com/journal/", ...articles.map((article) => `https://azraperfume.com/journal/${article.slug}/`)];
+const urls = ["https://azraperfume.com/", "https://azraperfume.com/products/", ...catalogue.products.map((product) => `https://azraperfume.com/products/${product.id}`), "https://azraperfume.com/journal/", ...articles.map((article) => `https://azraperfume.com/journal/${article.slug}/`)];
 await writeFile("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`);

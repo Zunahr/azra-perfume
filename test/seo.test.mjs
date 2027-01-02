@@ -73,7 +73,7 @@ test("homepage and all journal routes have crawlable metadata and valid initial-
 });
 
 test("sitemap contains only intended public routes and robots protects private entry points", async () => {
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 15);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 16);
   assert.match(sitemap, /https:\/\/azraperfume\.com\//);
   assert.doesNotMatch(sitemap, /\/admin\/|\/checkout\/|\/api\//);
   assert.match(robots, /Disallow: \/admin\//);
