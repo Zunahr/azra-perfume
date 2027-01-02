@@ -78,3 +78,12 @@ h2 { font: 400 28px Georgia, serif; margin: 0 0 22px; }
 .checkout-total div:nth-child(3) { border-top: 1px solid #c9c5b8; padding-top: 12px; font: 400 28px Gelasio, Georgia, serif; }
 @media (min-width: 900px) { .checkout-combos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .checkout-summary { position: static; } }
+.checkout-fragrance span { font: 12px "Source Code Pro", monospace; color: #626359; }
+.checkout-pickers { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; }
+.checkout-pickers button { min-width: 34px; min-height: 34px; border: 1px solid #aaa99d; background: transparent; color: inherit; cursor: pointer; }
+.checkout-pickers button[aria-pressed="true"], .checkout-pickers .checkout-add { background: #47533e; border-color: #47533e; color: #fff; }
+.checkout-pickers button:disabled { opacity: .4; }
+.checkout-pickers output { min-width: 24px; text-align: center; }
+.checkout-combos article > .checkout-combo-photo { display: flex; gap: 2px; }
+.checkout-combo-photo img { flex: 1; min-width: 0; height: 110px; object-fit: cover; }
+@media (max-width: 767px) { .checkout-fragrance .checkout-pickers { grid-column: 1 / -1; } }
