@@ -76,6 +76,8 @@ for (const product of catalogue.products) {
   html = html.replace(/(<section [^>]*aria-labelledby="[a-z-]+-character-heading"><div[^>]*>)[\s\S]*?(<\/div><\/section>)/g, (_, open, close) => `${open}<h2 id="${product.id}-character-heading" class="font-headline text-headline-md">${product.name.en} scent notes</h2><p><strong>Top:</strong> ${top}</p><p><strong>Heart:</strong> ${heart}</p><p><strong>Base:</strong> ${base}</p>${close}`);
   // Each layout had the notes section twice in a row; keep one.
   html = html.replace(/(<section [^>]*-character-heading">(?:(?!<\/section>)[\s\S])*<\/section>)(?:\s*\1)+/g, "$1");
+  // Comment text that lost its markers was showing on the page.
+  html = html.replace(/^[ \t]*(Lightbox Viewer Dialog|Mobile Navigation Drawer|Lightbox Dialog)[ \t]*$/gm, "");
   html = html.replace("</head>", `${json}</head>`);
   await writeFile(path, html);
 }

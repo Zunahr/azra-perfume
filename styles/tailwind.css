@@ -22,3 +22,15 @@
   #product-desktop-layout { display: none !important; }
   #product-mobile-layout { display: block; }
 }
+
+/* Product page: curated sets, scent notes and journal links */
+section:has([data-product-combo-grid]) { padding-left: clamp(16px, 4vw, 48px); padding-right: clamp(16px, 4vw, 48px); }
+section:has([data-product-combo-grid]) > :not([data-product-combo-grid]) { max-width: 1344px; margin-left: auto; margin-right: auto; }
+section:has([data-product-combo-grid]) > h2 { margin-bottom: 24px; }
+[data-product-combo-grid] { max-width: 1344px; }
+[data-combo-card="all"] { background: #2f302a; color: #f7f4ee; }
+[data-combo-card="all"] button { background: #c9cdb8; color: #23241f; }
+section[aria-labelledby$="-character-heading"] > div { max-width: 1344px; display: grid; gap: 12px; }
+@media (min-width: 768px) { section[aria-labelledby$="-character-heading"] > div { grid-template-columns: repeat(3, 1fr); } section[aria-labelledby$="-character-heading"] h2 { grid-column: 1 / -1; } }
+section[aria-labelledby$="-character-heading"] p { border: 1px solid #d5d1c7; background: #fffefa; padding: 18px; }
+section[aria-labelledby$="-character-heading"] strong { display: block; margin-bottom: 4px; }

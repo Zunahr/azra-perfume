@@ -117,11 +117,14 @@ for (const product of catalogue.products) {
   let html = await readFile(path, "utf8");
   html = html.replace(/<link rel="stylesheet" href="\/assets\/journal\/journal\.css">/g, "");
   html = html.replace("</head>", `<link rel="stylesheet" href="/assets/journal/journal.css"></head>`);
-  const articleLinks = (recommendations[product.id] || []).map((slug) => bySlug.get(slug)).filter(Boolean);
-  const block = `<!-- AZRA_JOURNAL_LINKS_START --><section class="journal-product-reading" aria-labelledby="journal-reading-${escape(product.id)}"><p class="journal-kicker">THE AZRA JOURNAL</p><h2 id="journal-reading-${escape(product.id)}">Read more about fragrance</h2><ul>${articleLinks.map((article) => `<li><a href="${articleUrl(article)}">${escape(article.title)} <span aria-hidden="true">→</span></a><p>${escape(article.description)}</p></li>`).join("")}</ul><a class="journal-archive-link" href="/journal/">Explore the Journal</a></section><!-- AZRA_JOURNAL_LINKS_END -->`;
+  const articleLinks = (recommendations[product.id] || []).slice(0, 2).map((slug) => bySlug.get(slug)).filter(Boolean);
+  const block = `<!-- AZRA_JOURNAL_LINKS_START --><section class="journal-product-reading" aria-labelledby="journal-reading-${escape(product.id)}"><p class="journal-kicker">THE AZRA JOURNAL</p><h2 id="journal-reading-${escape(product.id)}">Editorial Context</h2><ul>${articleLinks.map((article) => `<li><a href="${articleUrl(article)}">${escape(article.title)} <span aria-hidden="true">→</span></a><p>${escape(article.description)}</p></li>`).join("")}</ul><a class="journal-archive-link" href="/journal/">Explore the Journal</a></section><!-- AZRA_JOURNAL_LINKS_END -->`;
   html = html.replace(/<!-- AZRA_JOURNAL_LINKS_START -->[\s\S]*?<!-- AZRA_JOURNAL_LINKS_END -->/g, "");
   const mainClosings = html.match(/<\/main>/g) || [];
   if (mainClosings.length !== 2) throw new Error(`Expected desktop and mobile main sections in ${path}, found ${mainClosings.length}`);
-  html = html.replaceAll("</main>", `${block}</main>`);
+  // The curated-sets section was never closed, so later sections sat inside it.
+  html = html.replace(/(<div data-product-combo-grid[^>]*><\/div>)\s*(<!-- Other AZRA Fragrances -->)/g, "$1\n</section>\n$2");
+  const slot = "<!-- Other AZRA Fragrances -->";
+  html = html.includes(slot) ? html.replaceAll(slot, `${block}${slot}`) : html.replaceAll("</main>", `${block}</main>`);
   await writeFile(path, html);
 }
