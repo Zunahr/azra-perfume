@@ -242,3 +242,16 @@
 @media (prefers-reduced-motion: reduce) {
   .journal-card-image img { transition: none; }
 }
+
+/* Match the Stitch journal designs */
+.journal-index-hero { display: block; max-width: 44rem; margin-inline: auto; text-align: center; }
+.journal-index-image, .journal-contents, .journal-hero-image figcaption { display: none; }
+.journal-article-heading { text-align: center; max-width: 52rem; margin-inline: auto; }
+.journal-article-heading p { margin-inline: auto; }
+.journal-hero-image { max-width: 38rem; margin: 2rem auto 3rem; }
+.journal-hero-image img { width: 100%; height: auto; aspect-ratio: 4/3; max-height: none; object-fit: cover; border: 8px solid #fff; }
+.journal-article-layout { display: block; max-width: 42rem; margin-inline: auto; }
+.journal-issue-products { margin: 4rem 0 2rem; padding: 2rem 1.5rem; background: #2b2a25; color: #f7f4ee; }
+.journal-issue-products ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); gap: 1rem; padding: 0; list-style: none; }
+.journal-issue-products a { color: inherit; text-decoration: none; }
+.journal-issue-products img { width: 100%; aspect-ratio: 1; object-fit: cover; }
