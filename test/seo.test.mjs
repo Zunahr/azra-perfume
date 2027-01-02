@@ -1,3 +1,4 @@
+import { urlSlug } from "../scripts/url-slugs.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -11,13 +12,13 @@ const extractSchema = (html) => [...html.matchAll(/<script type="application\/ld
 test("public product pages have unique metadata, canonicals and source-level priced ProductGroup data", async () => {
   const titles = new Set(); const descriptions = new Set();
   for (const product of seed.products) {
-    const html = await readFile(`products/${product.id}/index.html`, "utf8");
+    const html = await readFile(`products/${urlSlug(product.id)}/index.html`, "utf8");
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = html.match(/<meta content="([^"]+)" name="description"\/>/)?.[1];
     assert.ok(title); assert.ok(description);
     assert.ok(!titles.has(title)); assert.ok(!descriptions.has(description));
     titles.add(title); descriptions.add(description);
-    assert.ok(html.includes(`https://azraperfume.com/products/${product.id}`));
+    assert.ok(html.includes(`https://azraperfume.com/products/${urlSlug(product.id)}`));
     const graph = extractSchema(html).flatMap((schema) => schema["@graph"] || [schema]);
     const group = graph.find((item) => item["@type"] === "ProductGroup");
     assert.equal(group.name, product.name.en);
@@ -28,7 +29,7 @@ test("public product pages have unique metadata, canonicals and source-level pri
 });
 
 test("homepage and all journal routes have crawlable metadata and valid initial-source JSON-LD", async () => {
-  const pages = ["index.html", "journal/index.html", ...seed.products.map((product) => `products/${product.id}/index.html`)];
+  const pages = ["index.html", "journal/index.html", ...seed.products.map((product) => `products/${urlSlug(product.id)}/index.html`)];
   assert.equal(articles.length, 8);
   for (const article of articles) pages.push(`journal/${article.slug}/index.html`);
   const titles = new Set();
@@ -66,7 +67,7 @@ test("homepage and all journal routes have crawlable metadata and valid initial-
   assert.equal((homepage.match(/class="azra-journal-home"/g) || []).length, 2);
   assert.equal((homepage.match(/class="azra-journal-home-stack"/g) || []).length, 2);
   for (const product of seed.products) {
-    const html = await readFile(`products/${product.id}/index.html`, "utf8");
+    const html = await readFile(`products/${urlSlug(product.id)}/index.html`, "utf8");
     assert.match(html, /journal-product-reading/);
     assert.match(html, /href="\/journal\//);
   }

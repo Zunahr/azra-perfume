@@ -1,3 +1,4 @@
+import { urlSlug } from "../../scripts/url-slugs.mjs";
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
@@ -119,7 +120,7 @@ for (const viewport of [{ name: "desktop", width: 1280, height: 900 }, { name: "
         page.on("console", (message) => { if (message.type() === "error") console.log(`browser: ${message.text()}`); });
         page.on("pageerror", (error) => console.log(`pageerror: ${error.message}`));
         await mockCatalogue(page);
-        await page.goto(`/products/${slug}/`);
+        await page.goto(`/products/${urlSlug(slug)}/`);
         await expect(page.locator("h1:visible").first()).toBeVisible();
         await expect(page.locator(".journal-product-reading:visible")).toBeVisible();
         const comboHeading = page.getByRole("heading", { name: /Pair .* curated combo/ });

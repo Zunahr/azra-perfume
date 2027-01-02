@@ -1,3 +1,4 @@
+import { urlSlug } from "../scripts/url-slugs.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -50,8 +51,8 @@ test("forward migration replaces legacy storage keys with committed static paths
 
 test("five canonical product pages have responsive layouts and sharing metadata", async () => {
   for (const product of catalog.products) {
-    const html = await readFile(`products/${product.id}/index.html`, "utf8");
-    assert.match(html, new RegExp(`https://azraperfume\\.com/products/${product.id}`));
+    const html = await readFile(`products/${urlSlug(product.id)}/index.html`, "utf8");
+    assert.match(html, new RegExp(`https://azraperfume\\.com/products/${urlSlug(product.id)}`));
     assert.match(html, /property="og:title"/);
     assert.match(html, /property="og:description"/);
     assert.match(html, /id="product-desktop-layout"/);

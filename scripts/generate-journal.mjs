@@ -1,3 +1,4 @@
+import { urlSlug } from "./url-slugs.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { articles } from "./journal-content.mjs";
 import catalogue from "../data/catalog.json" with { type: "json" };
@@ -6,7 +7,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&
 const brand = { "@type": "Organization", name: "AZRA Perfume", url: "https://azraperfume.com/" };
 const css = `<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/journal/journal.css">`;
 const formatMoney = (value) => `Tk ${Number(value).toLocaleString("en-US")}`;
-const byPath = new Map(catalogue.products.map((product) => [`/products/${product.id}`, product]));
+const byPath = new Map(catalogue.products.map((product) => [`/products/${urlSlug(product.id)}`, product]));
 const bySlug = new Map(articles.map((article) => [article.slug, article]));
 const relatedBySlug = {
   "stories-behind-five-fragrances": ["how-azra-inspired-fragrances-are-prepared", "choosing-inspired-fragrance"],
@@ -41,10 +42,10 @@ const productCard = (product) => {
   const image = product.images.find((item) => !item.variantId) || product.images[0];
   const prices = product.variants.filter((variant) => variant.inStock).sort((a, b) => a.sizeMl - b.sizeMl);
   return `<article class="journal-product-card">
-    <a class="journal-product-image" href="/products/${escape(product.id)}/"><img src="${escape(image?.localPath || "")}" alt="${escape(product.name.en)} fragrance bottle" width="600" height="600" loading="lazy"></a>
-    <div><p class="journal-kicker">AZRA inspired spray</p><h3><a href="/products/${escape(product.id)}/">${escape(product.name.en)}</a></h3>
+    <a class="journal-product-image" href="/products/${escape(urlSlug(product.id))}/"><img src="${escape(image?.localPath || "")}" alt="${escape(product.name.en)} fragrance bottle" width="600" height="600" loading="lazy"></a>
+    <div><p class="journal-kicker">AZRA inspired spray</p><h3><a href="/products/${escape(urlSlug(product.id))}/">${escape(product.name.en)}</a></h3>
     <p class="journal-product-prices">${prices.map((variant) => `${variant.sizeMl}ml · ${formatMoney(variant.priceBdt)}`).join("<span aria-hidden=\"true\"> / </span>")}</p>
-    <a class="journal-read-link" href="/products/${escape(product.id)}/">View fragrance <span aria-hidden="true">→</span></a></div>
+    <a class="journal-read-link" href="/products/${escape(urlSlug(product.id))}/">View fragrance <span aria-hidden="true">→</span></a></div>
   </article>`;
 };
 const masthead = `<header class="journal-masthead"><div class="journal-masthead-inner">
@@ -112,7 +113,7 @@ home = home.replaceAll("<!-- AZRA_JOURNAL_HOME_SLOT -->", renderHomepageJournal(
 await writeFile(homePath, home);
 
 for (const product of catalogue.products) {
-  const path = `products/${product.id}/index.html`;
+  const path = `products/${urlSlug(product.id)}/index.html`;
   let html = await readFile(path, "utf8");
   html = html.replace(/<link rel="stylesheet" href="\/assets\/journal\/journal\.css">/g, "");
   html = html.replace("</head>", `<link rel="stylesheet" href="/assets/journal/journal.css"></head>`);

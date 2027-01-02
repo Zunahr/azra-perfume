@@ -1,3 +1,4 @@
+import { productId } from "./url-slugs.mjs";
 import { cart } from "./cart-store.js";
 import { comboFromPrice, selectedComboPrice } from "../functions/lib/pricing.js";
 
@@ -29,7 +30,7 @@ const translations = {
   "Order directly on the website for Cash on Delivery, or message us on WhatsApp for personal assistance.": "ক্যাশ অন ডেলিভারিতে ওয়েবসাইটে অর্ডার করুন, অথবা ব্যক্তিগত সহায়তার জন্য WhatsApp-এ বার্তা দিন।",
 };
 const money = (amount) => `Tk ${Number(amount).toLocaleString("en-BD")}`;
-const slug = location.pathname.split("/").filter(Boolean).at(-1);
+const slug = productId(location.pathname.split("/").filter(Boolean).at(-1));
 let catalogue;
 let product;
 let language = "en";

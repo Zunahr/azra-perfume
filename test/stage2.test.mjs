@@ -1,3 +1,4 @@
+import { urlSlug } from "../scripts/url-slugs.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -82,9 +83,9 @@ test("catalogue hides fixed combos with unavailable members and keeps purchasabl
 test("sitemap lists the homepage and all five canonical product routes", async () => {
   const routes = ["oriental-oud", "oud-noor", "rose-milk", "hugo-boss", "dolce-vita"];
   for (const route of routes) {
-    assert.match(sitemap, new RegExp(`https://azraperfume\\.com/products/${route}</loc>`));
-    const page = await readFile(`products/${route}/index.html`, "utf8");
-    assert.match(page, new RegExp(`href="https://azraperfume\\.com/products/${route}" rel="canonical"`));
+    assert.match(sitemap, new RegExp(`https://azraperfume\\.com/products/${urlSlug(route)}</loc>`));
+    const page = await readFile(`products/${urlSlug(route)}/index.html`, "utf8");
+    assert.match(page, new RegExp(`href="https://azraperfume\\.com/products/${urlSlug(route)}" rel="canonical"`));
     assert.match(page, /<title>[^<]+<\/title>/);
     assert.match(page, /name="description"/);
   }

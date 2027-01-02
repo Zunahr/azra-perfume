@@ -1,3 +1,4 @@
+import { urlSlug } from "./url-slugs.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 const catalogue = JSON.parse(await readFile("data/catalog.json", "utf8"));
 const descriptions = {
@@ -52,18 +53,18 @@ home = home.replace("  <title>", `  ${homeJson}\n  <title>`);
 home = home.replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="Explore five independent AZRA inspired spray fragrances in 6ml and 10ml sizes. Compare current prices, check availability and order through website checkout."');
 home = home.replace(/<title>[^<]*<\/title>/, "<title>AZRA Perfume Bangladesh | 6ml & 10ml Sprays from Tk 449</title>");
 // Crawlable links to product pages and the journal (shown on desktop and mobile).
-const links = catalogue.products.map((p) => `<a href="/products/${p.id}">${p.name.en}</a>`).concat('<a href="/products/">All perfumes</a>', '<a href="/journal/">Journal</a>').join("\n");
+const links = catalogue.products.map((p) => `<a href="/products/${urlSlug(p.id)}">${p.name.en}</a>`).concat('<a href="/products/">All perfumes</a>', '<a href="/journal/">Journal</a>').join("\n");
 home = home.replace(/<nav data-seo-links[\s\S]*?<\/nav>\n?/, "");
 home = home.replace("</body>", `<nav data-seo-links aria-label="All fragrances" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:2rem 1rem;text-decoration:underline">\n${links}\n</nav>\n</body>`);
 await writeFile("index.html", home);
 
 for (const product of catalogue.products) {
-  const path = `products/${product.id}/index.html`;
+  const path = `products/${urlSlug(product.id)}/index.html`;
   let html = await readFile(path, "utf8");
   const title = `${product.name.en} Price in Bangladesh, 6ml & 10ml | AZRA`;
   const description = descriptions[product.id];
-  const offers = product.variants.map((variant) => ({ "@type": "Offer", url: `https://azraperfume.com/products/${product.id}`, priceCurrency: "BDT", price: String(variant.priceBdt), availability: variant.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", name: `${product.name.en} ${variant.sizeMl}ml`, eligibleQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "bottle" } }));
-  const schema = { "@context": "https://schema.org", "@graph": [org, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "AZRA Perfume", item: "https://azraperfume.com/" }, { "@type": "ListItem", position: 2, name: "Fragrances", item: "https://azraperfume.com/#collection" }, { "@type": "ListItem", position: 3, name: product.name.en, item: `https://azraperfume.com/products/${product.id}` }] }, { "@type": "ProductGroup", name: product.name.en, description, productGroupID: product.id, brand: { "@type": "Brand", name: "AZRA" }, variesBy: "https://schema.org/size", hasVariant: product.variants.map((variant, index) => ({ "@type": "Product", name: `${product.name.en} ${variant.sizeMl}ml`, description, image: `https://azraperfume.com${product.images.find((image) => image.variantId === variant.id)?.localPath || product.images[0].localPath}`, size: { "@type": "QuantitativeValue", value: variant.sizeMl, unitCode: "MLT" }, brand: { "@type": "Brand", name: "AZRA" }, offers: offers[index] })) }] };
+  const offers = product.variants.map((variant) => ({ "@type": "Offer", url: `https://azraperfume.com/products/${urlSlug(product.id)}`, priceCurrency: "BDT", price: String(variant.priceBdt), availability: variant.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", name: `${product.name.en} ${variant.sizeMl}ml`, eligibleQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "bottle" } }));
+  const schema = { "@context": "https://schema.org", "@graph": [org, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "AZRA Perfume", item: "https://azraperfume.com/" }, { "@type": "ListItem", position: 2, name: "Fragrances", item: "https://azraperfume.com/#collection" }, { "@type": "ListItem", position: 3, name: product.name.en, item: `https://azraperfume.com/products/${urlSlug(product.id)}` }] }, { "@type": "ProductGroup", name: product.name.en, description, productGroupID: product.id, brand: { "@type": "Brand", name: "AZRA" }, variesBy: "https://schema.org/size", hasVariant: product.variants.map((variant, index) => ({ "@type": "Product", name: `${product.name.en} ${variant.sizeMl}ml`, description, image: `https://azraperfume.com${product.images.find((image) => image.variantId === variant.id)?.localPath || product.images[0].localPath}`, size: { "@type": "QuantitativeValue", value: variant.sizeMl, unitCode: "MLT" }, brand: { "@type": "Brand", name: "AZRA" }, offers: offers[index] })) }] };
   const json = `<script type="application/ld+json">${escapeJson(schema)}</script>`;
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
@@ -92,7 +93,7 @@ const cardCopy = {
   "dolce-vita": "Bergamot, neroli and jasmine with amber and vanilla."
 };
 const price = (p, size) => `Tk ${p.variants.find((v) => v.sizeMl === size).priceBdt.toLocaleString("en-US")}`;
-const cards = catalogue.products.map((p, i) => `<li class="${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}"><a href="/products/${p.id}" class="h-full flex flex-col gap-gutter-md p-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-sm hover:border-light-primary">
+const cards = catalogue.products.map((p, i) => `<li class="${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}"><a href="/products/${urlSlug(p.id)}" class="h-full flex flex-col gap-gutter-md p-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-sm hover:border-light-primary">
 <img src="/assets/products/${p.id}/${p.id}-pair.webp" alt="${p.name.en} 6ml and 10ml bottles" class="w-full aspect-[4/3] object-cover" ${i < 2 ? "" : 'loading="lazy"'}>
 <h2 class="font-headline text-headline-md" style="font-size:24px;line-height:30px">${p.name.en}</h2>
 <p class="font-body text-body-md text-light-on-surface-variant flex-1">${cardCopy[p.id]}</p>
@@ -102,7 +103,7 @@ const cards = catalogue.products.map((p, i) => `<li class="${i < 2 ? "lg:col-spa
 const listUrl = "https://azraperfume.com/products/";
 const listTitle = "All AZRA Perfumes, 6ml & 10ml | Price in Bangladesh";
 const listDescription = "See all five AZRA perfumes: Oriental Oud, Oud Noor, Rose Milk, Sage Reserve and Golden Reverie. 6ml and 10ml sprays with prices.";
-const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: listTitle, url: listUrl, mainEntity: { "@type": "ItemList", itemListElement: catalogue.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name.en, url: `https://azraperfume.com/products/${p.id}` })) } };
+const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: listTitle, url: listUrl, mainEntity: { "@type": "ItemList", itemListElement: catalogue.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name.en, url: `https://azraperfume.com/products/${urlSlug(p.id)}` })) } };
 const nav = [["Shop", "/products/"], ["Combos", "/#combos"], ["About", "/#about"], ["Journal", "/journal/"]].map(([n, h]) => `<a class="font-body text-label-lg" href="${h}">${n}</a>`).join("");
 await writeFile("products/index.html", `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -127,12 +128,12 @@ ${cards}
 `);
 
 // "Shop" opens the all-perfumes page on the homepage and product pages.
-for (const path of ["index.html", ...catalogue.products.map((p) => `products/${p.id}/index.html`)]) {
+for (const path of ["index.html", ...catalogue.products.map((p) => `products/${urlSlug(p.id)}/index.html`)]) {
   const html = await readFile(path, "utf8");
   // Show the public names; ids and URLs are unchanged.
   const named = html.replace(/Hugo Boss/g, "Sage Reserve").replace(/Dolce Vita/g, "Golden Reverie");
   await writeFile(path, named.replace(/<a [^>]*data-i18n="nav_shop"[^>]*>/g, (tag) => tag.replace(/href="[^"]*"/, 'href="/products/"')));
 }
 const { articles } = await import("./journal-content.mjs");
-const urls = ["https://azraperfume.com/", "https://azraperfume.com/products/", ...catalogue.products.map((product) => `https://azraperfume.com/products/${product.id}`), "https://azraperfume.com/journal/", ...articles.map((article) => `https://azraperfume.com/journal/${article.slug}/`)];
+const urls = ["https://azraperfume.com/", "https://azraperfume.com/products/", ...catalogue.products.map((product) => `https://azraperfume.com/products/${urlSlug(product.id)}`), "https://azraperfume.com/journal/", ...articles.map((article) => `https://azraperfume.com/journal/${article.slug}/`)];
 await writeFile("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`);

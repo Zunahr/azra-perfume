@@ -2,7 +2,7 @@
 
 - [x] All-perfumes page at /products/ (Stitch layout, existing site photos); "Shop" links to it
 - [x] Visible names: Sage Reserve and Golden Reverie on product pages
-- [ ] Web addresses: rename /products/hugo-boss to sage-reserve and dolce-vita to golden-reverie, with redirects
+- [x] Web addresses: /products/sage-reserve and /products/golden-reverie (old ones redirect via _redirects). Internal ids unchanged.
 - [ ] Buying path: card, product page, checkout with "add more perfumes"; website order first, WhatsApp second
 - [ ] Same delivery, payment, price and scent wording on every page (including Journal)
 - [ ] Final SEO check
