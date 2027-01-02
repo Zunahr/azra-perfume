@@ -109,7 +109,7 @@ function mountDesktop(root) {
             "Your selected fragrances, sizes and quantities are carried into secure website checkout.",
           step3_t: "Review your details and place the website order",
           step3_d:
-            "Delivery charge extra, confirmed by phone.",
+            "Cash on Delivery. Delivery charge is extra and confirmed by phone.",
           faq_eyebrow: "Questions",
           faq_title: "Details & Ordering",
           faq1_q: "How do I complete my order?",
@@ -117,7 +117,7 @@ function mountDesktop(root) {
             "Choose Website Checkout to review your items and submit your order. WhatsApp remains available for help where enabled.",
           faq2_q: "Are delivery charges included in the listed prices?",
           faq2_a:
-            "Delivery charge extra, confirmed by phone.",
+            "No. Delivery charge is extra and confirmed by phone.",
           faq3_q: "Can I mix any fragrances in Pick Any 2 or Pick Any 3?",
           faq3_a:
             "Yes. Choose distinct fragrances and a size for each bottle. The set total updates from the selected variants.",
@@ -182,20 +182,20 @@ function mountDesktop(root) {
           step1_t: "সুগন্ধি বা কম্বো সেট বেছে নিন",
           step1_d:
             "গ্যালারি থেকে একক সুগন্ধি দেখুন অথবা নিজের পছন্দের ২টি বা ৩টির সেট সাজান।",
-          step2_t: "আপনার নির্বাচনসহ হোয়াটসঅ্যাপ খুলুন",
+          step2_t: "আপনার নির্বাচনসহ চেকআউটে যান",
           step2_d:
-            "আপনার নির্বাচিত সুগন্ধি এবং মোট মূল্য একটি তৈরি মেসেজে সাজানো থাকবে।",
+            "নির্বাচিত সুগন্ধি, সাইজ ও পরিমাণ ওয়েবসাইট চেকআউটে থাকবে।",
           step3_t: "তথ্য দেখে ওয়েবসাইটে অর্ডার দিন",
           step3_d:
-            "চ্যাটে আপনার ডেলিভারি ঠিকানা দিন। ডেলিভারি চার্জ সেখানেই জানিয়ে দেওয়া হবে।",
+            "ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ আলাদা এবং ফোনে নিশ্চিত করা হবে।",
           faq_eyebrow: "প্রশ্নোত্তর",
           faq_title: "বিস্তারিত ও অর্ডার তথ্য",
           faq1_q: "কীভাবে অর্ডার সম্পন্ন করবো?",
           faq1_a:
-            "যেকোনো হোয়াটসঅ্যাপ অর্ডার বাটনে ক্লিক করলে আপনার নির্বাচিত আইটেমসহ হোয়াটসঅ্যাপ খুলবে। অর্ডার পাঠাতে কেবল Send চাপুন।",
+            "ওয়েবসাইট চেকআউটে আইটেম যাচাই করে অর্ডার দিন। প্রয়োজনে WhatsApp-এ সাহায্য নিতে পারেন।",
           faq2_q: "উল্লিখিত মূল্যে কি ডেলিভারি চার্জ অন্তর্ভুক্ত?",
           faq2_a:
-            "না, ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য এবং আপনার অবস্থান অনুযায়ী হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।",
+            "না। ডেলিভারি চার্জ আলাদা এবং ফোনে নিশ্চিত করা হবে।",
           faq3_q: "Pick Any 2 বা Pick Any 3-এ কি যেকোনো সুগন্ধি মেশানো যাবে?",
           faq3_a:
             "হ্যাঁ। প্রতিটি বোতলের আলাদা সাইজ বেছে নিন; নির্বাচিত ভ্যারিয়েন্ট অনুযায়ী মোট মূল্য হিসাব হবে।",
@@ -819,14 +819,14 @@ function mountMobile(root) {
           step2_d:
             "Review your selected fragrances, sizes and total in website checkout.",
           step3_t: "Review your details and place the website order",
-          step3_d: "Delivery charge extra, confirmed by phone.",
+          step3_d: "Cash on Delivery. Delivery charge is extra and confirmed by phone.",
           faq_title: "Details & Ordering",
           faq1_q: "How do I complete my order?",
           faq1_a:
             "Website Checkout is the primary way to place an order. WhatsApp is available for help where enabled.",
           faq2_q: "Are delivery charges included?",
           faq2_a:
-            "Delivery charge extra, confirmed by phone.",
+            "No. Delivery charge is extra and confirmed by phone.",
           invite_title:
             "Choose the scent that fits your quietest or brightest moments.",
           invite_cta: "Message on WhatsApp",
@@ -873,17 +873,17 @@ function mountMobile(root) {
           steps_title: "তিনটি সহজ ধাপে অর্ডার সম্পন্ন করুন।",
           step1_t: "সুগন্ধি বা কম্বো সেট বেছে নিন",
           step1_d: "একক সুগন্ধি দেখুন অথবা নিজের পছন্দের ২টি বা ৩টির সেট সাজান।",
-          step2_t: "আপনার নির্বাচনসহ হোয়াটসঅ্যাপ খুলুন",
-          step2_d: "আপনার নির্বাচিত সুগন্ধি, সাইজ ও পরিমাণ চেকআউটে থাকবে।",
+          step2_t: "আপনার নির্বাচনসহ চেকআউটে যান",
+          step2_d: "নির্বাচিত সুগন্ধি, সাইজ ও পরিমাণ ওয়েবসাইট চেকআউটে থাকবে।",
           step3_t: "তথ্য দেখে ওয়েবসাইটে অর্ডার দিন",
-          step3_d: "ডেলিভারি চার্জ প্রযোজ্য এবং হোয়াটসঅ্যাপে জানানো হবে।",
+          step3_d: "ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ আলাদা এবং ফোনে নিশ্চিত করা হবে।",
           faq_title: "বিস্তারিত ও অর্ডার তথ্য",
           faq1_q: "কীভাবে অর্ডার সম্পন্ন করবো?",
           faq1_a:
-            "ওয়েবসাইট চেকআউট বেছে আইটেম যাচাই করে অর্ডার দিন। WhatsApp সহায়তা চালু থাকলে সেটিও ব্যবহার করতে পারেন।",
+            "ওয়েবসাইট চেকআউটে আইটেম যাচাই করে অর্ডার দিন। প্রয়োজনে WhatsApp-এ সাহায্য নিতে পারেন।",
           faq2_q: "ডেলিভারি চার্জ কি অন্তর্ভুক্ত?",
           faq2_a:
-            "না, ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য এবং হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।",
+            "না। ডেলিভারি চার্জ আলাদা এবং ফোনে নিশ্চিত করা হবে।",
           invite_title: "আপনার প্রতিটি বিশেষ মুহূর্তের জন্য সঠিক সুগন্ধিটি বেছে নিন।",
           invite_cta: "হোয়াটসঅ্যাপে মেসেজ করুন",
           footer_note: "পাঁচটি সুগন্ধি ৬ ও ১০ মিলি সাইজে পাওয়া যায়। ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে।",

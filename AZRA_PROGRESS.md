@@ -4,7 +4,9 @@
 - [x] Visible names: Sage Reserve and Golden Reverie on product pages
 - [x] Web addresses: /products/sage-reserve and /products/golden-reverie (old ones redirect via _redirects). Internal ids unchanged.
 - [x] Buying path: homepage card -> product page -> checkout (add more fragrances there); website order first, WhatsApp second
-- [ ] Same delivery, payment, price and scent wording on every page (including Journal)
+- [x] Same delivery, payment and scent-note wording (homepage and Journal)
+- [ ] Fragrance maker to confirm the scent notes
+- [ ] Delivery charge, delivery time and return rule (waiting for real values)
 - [ ] Final SEO check
 - [x] Soft 404 fix pushed
 
