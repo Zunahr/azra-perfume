@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZRA — Checkout (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'env-ivory': '#F7F4EE',
+        'env-olive': '#EAECE4',
+        'env-stone': '#EDE7DE',
+        'env-rose': '#F2E5E2',
+        'env-sage': '#E4EAE4',
+        'env-sand': '#F3ECE0',
+        'env-charcoal': '#2B2A27',
+        'on-env-charcoal': '#F7F0E5',
+        'light-primary': '#424837',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5A604E',
+        'light-on-primary-container': '#D4DAC4',
+        'light-secondary': '#785651',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDD0C8',
+        'light-on-secondary-container': '#795751',
+        'light-tertiary': '#404937',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#57614D',
+        'light-on-tertiary-container': '#D1DBC3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F4EE',
+        'light-on-background': '#1E1B15',
+        'light-surface': '#F7F4EE',
+        'light-surface-dim': '#E0D9CE',
+        'light-surface-bright': '#FFF8F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF3E7',
+        'light-surface-container': '#F4EDE2',
+        'light-surface-container-high': '#EFE7DC',
+        'light-surface-container-highest': '#E9E2D7',
+        'light-on-surface': '#1E1B15',
+        'light-surface-variant': '#E3E3D9',
+        'light-on-surface-variant': '#464840',
+        'light-outline': '#76786F',
+        'light-outline-variant': '#C7C7BD',
+        'light-inverse-surface': '#333029',
+        'light-inverse-on-surface': '#F7F0E5',
+        'light-inverse-primary': '#C3C9B3',
+        'dark-primary': '#C3C9B3',
+        'dark-on-primary': '#2D3223',
+        'dark-primary-container': '#5A604E',
+        'dark-on-primary-container': '#D4DAC4',
+        'dark-secondary': '#E9BCB5',
+        'dark-on-secondary': '#452925',
+        'dark-secondary-container': '#61413C',
+        'dark-on-secondary-container': '#D9AEA8',
+        'dark-tertiary': '#C0CAB2',
+        'dark-on-tertiary': '#2A3322',
+        'dark-tertiary-container': '#57614D',
+        'dark-on-tertiary-container': '#D1DBC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130D',
+        'dark-on-background': '#E9E2D7',
+        'dark-surface': '#16130D',
+        'dark-surface-dim': '#16130D',
+        'dark-surface-bright': '#3C3931',
+        'dark-surface-container-lowest': '#100E08',
+        'dark-surface-container-low': '#1E1B15',
+        'dark-surface-container': '#221F19',
+        'dark-surface-container-high': '#2D2A23',
+        'dark-surface-container-highest': '#38342D',
+        'dark-on-surface': '#E9E2D7',
+        'dark-surface-variant': '#464840',
+        'dark-on-surface-variant': '#C7C7BD',
+        'dark-outline': '#909188',
+        'dark-outline-variant': '#464840',
+        'dark-inverse-surface': '#E9E2D7',
+        'dark-inverse-on-surface': '#333029',
+        'dark-inverse-primary': '#5B614F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'title-sm': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-swap': '420ms',
+        'surface-enter': '360ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-swap': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-swap': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Commissioner:wght@400;500&amp;family=Source+Code+Pro&amp;family=Noto+Serif+Bengali:wght@400;500&amp;family=Hind+Siliguri:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[lang="bn"] .font-headline, html[lang="bn"] .font-display { font-family: "Noto Serif Bengali", "Gelasio", serif; }
+    html[lang="bn"] .font-body, html[lang="bn"] .font-label, html[lang="bn"] .font-title { font-family: "Hind Siliguri", "Commissioner", sans-serif; line-height: 1.7; }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-env-ivory text-light-on-surface antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Checkout Header -->
+    <header class="sticky top-0 z-40 bg-env-ivory border-b border-light-outline-variant">
+      <div class="px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../azra-mobile/AzraExhibitionMobile.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface" aria-label="Back to Exhibition">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <a href="../azra-mobile/AzraExhibitionMobile.html" class="font-headline text-headline-sm tracking-widest text-light-on-surface" data-design-text-token="headline-sm">AZRA</a>
+        </div>
+        <button id="lang-toggle" type="button" aria-label="Switch language between English and Bangla" class="px-gutter-md py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface">
+          <span id="lang-toggle-label" data-design-text-token="label-md">বাংলা</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <div>
+        <p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant mb-gutter-xs" data-i18n="checkout_eyebrow" data-design-text-token="mono-sm">Website Order — Cash on Delivery</p>
+        <h1 class="font-display text-display-md-mobile text-light-on-surface" data-i18n="checkout_title" data-design-text-token="display-md-mobile">Complete Your Order</h1>
+      </div>
+
+      <!-- 1. Existing Cart Items -->
+      <section aria-labelledby="cart-heading" class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg rounded-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-sm mb-gutter-md border-b border-light-outline-variant">
+          <h2 id="cart-heading" class="font-headline text-headline-sm text-light-on-surface" data-i18n="cart_heading" data-design-text-token="headline-sm">Your Selection</h2>
+          <span id="cart-item-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0 items</span>
+        </div>
+        <div id="cart-items-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- 2. Add More Fragrances -->
+      <section id="add-more-fragrances" aria-labelledby="add-more-heading" class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg rounded-sm">
+        <h2 id="add-more-heading" class="font-headline text-headline-sm text-light-on-surface mb-gutter-xs" data-i18n="add_more_heading" data-design-text-token="headline-sm">Add More Fragrances</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md" data-i18n="add_more_sub" data-design-text-token="body-md">Add any 6ml or 10ml bottle or combo without leaving checkout.</p>
+        <div id="add-more-products" class="flex flex-col gap-gutter-sm mb-gutter-lg"></div>
+        <div class="pt-gutter-md border-t border-light-outline-variant">
+          <p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant mb-gutter-sm" data-i18n="combos_label" data-design-text-token="mono-sm">Curated Combos</p>
+          <div id="add-more-combos" class="flex flex-col gap-gutter-sm"></div>
+        </div>
+      </section>
+
+      <!-- 3. Delivery Details -->
+      <section aria-labelledby="customer-heading" class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg rounded-sm">
+        <h2 id="customer-heading" class="font-headline text-headline-sm text-light-on-surface mb-gutter-md" data-i18n="customer_heading" data-design-text-token="headline-sm">Delivery Details</h2>
+        <form id="checkout-form" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); submitCodOrder();">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-name" class="font-label text-label-md text-light-on-surface" data-i18n="label_name" data-design-text-token="label-md">Full Name</label>
+            <input id="cust-name" type="text" required placeholder="e.g. Tariq Rahman" class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline rounded-sm font-body text-body-md text-light-on-surface">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-phone" class="font-label text-label-md text-light-on-surface" data-i18n="label_phone" data-design-text-token="label-md">Phone Number</label>
+            <input id="cust-phone" type="tel" required placeholder="01XXXXXXXXX" class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline rounded-sm font-body text-body-md text-light-on-surface">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="delivery-area" class="font-label text-label-md text-light-on-surface" data-i18n="label_area" data-design-text-token="label-md">Delivery Area</label>
+            <select id="delivery-area" onchange="renderSummary()" class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline rounded-sm font-body text-body-md text-light-on-surface">
+              <option value data-i18n="area_select">Select delivery area...</option>
+              <option value="inside" data-i18n="area_inside">Inside Dhaka — Tk 60</option>
+              <option value="outside" data-i18n="area_outside">Outside Dhaka — Tk 120</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cust-address" class="font-label text-label-md text-light-on-surface" data-i18n="label_address" data-design-text-token="label-md">Full Delivery Address</label>
+            <textarea id="cust-address" rows="3" required placeholder="House, road, area, and city" class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline rounded-sm font-body text-body-md text-light-on-surface"></textarea>
+          </div>
+        </form>
+      </section>
+
+      <!-- 4. Visible Mobile Order Summary -->
+      <section aria-labelledby="summary-heading" class="bg-env-stone border border-light-outline-variant p-gutter-lg rounded-sm flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <h2 id="summary-heading" class="font-headline text-headline-sm text-light-on-surface" data-i18n="summary_heading" data-design-text-token="headline-sm">Order Summary</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">COD</span>
+        </div>
+        <div id="summary-lines" class="flex flex-col gap-gutter-xs text-body-md text-light-on-surface-variant"></div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-i18n="subtotal_label" data-design-text-token="body-md">Subtotal</span>
+            <span id="summary-subtotal" class="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Tk 0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-i18n="delivery_label" data-design-text-token="body-md">Delivery Charge</span>
+            <span id="summary-delivery" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Select area</span>
+          </div>
+          <div class="flex items-baseline justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-i18n="total_label" data-design-text-token="headline-sm">Total</span>
+            <span id="summary-total" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">Tk 0</span>
+          </div>
+        </div>
+        <p id="checkout-error" class="hidden font-body text-body-md text-light-error" role="alert"></p>
+        <div id="checkout-success" class="hidden bg-env-olive border border-light-primary p-gutter-md rounded-sm flex flex-col gap-gutter-xs" role="status">
+          <p class="font-body text-title-md text-light-on-surface" data-i18n="order_submitted_title" data-design-text-token="title-md">Order Request Received</p>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="order_submitted_body" data-design-text-token="body-md">Your Cash on Delivery request has been submitted. Our team will contact you to confirm your order and delivery.</p>
+        </div>
+        <button id="place-cod-btn" type="button" onclick="submitCodOrder()" class="w-full px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg">
+          <span data-i18n="btn_place_cod" data-design-text-token="label-lg">Place COD Order</span>
+        </button>
+        <button type="button" onclick="assistWhatsApp()" class="w-full px-gutter-lg py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface">
+          <span data-i18n="btn_wa_assist" data-design-text-token="label-md">Order / Ask via WhatsApp</span>
+        </button>
+        <p class="font-body text-label-md text-light-on-surface-variant" data-i18n="cod_note" data-design-text-token="label-md">Pay in cash upon delivery. Orders are finalized once confirmed by our team.</p>
+      </section>
+
+    </main>
+
+    <footer class="bg-env-ivory border-t border-light-outline-variant px-gutter-lg py-gutter-lg flex flex-col items-center gap-gutter-xs text-center">
+      <span class="font-headline text-headline-sm tracking-widest text-light-on-surface" data-design-text-token="headline-sm">AZRA</span>
+      <p class="font-body text-label-md text-light-on-surface-variant" data-i18n="footer_note" data-design-text-token="label-md">All individual fragrances Tk 399. Cash on Delivery available.</p>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="947c1b635acee01a===../../images/oriental-oud-6ml-main.jpg|||cdc1f936b4705498===../../images/oriental-oud-10ml-main.jpg|||7081c64520e3581e===../../images/oud-noor-6ml-main.jpg|||f54cc30a12eeeff7===../../images/oud-noor-10ml-main.jpg|||20d4f056b2029383===../../images/rose-milk-6ml-main.jpg|||d907701f639ca91e===../../images/rose-milk-10ml-main.jpg|||3e9e88213c54be5b===../../images/hugo-boss-6ml-main.jpg|||c9365952a6be3044===../../images/hugo-boss-10ml-main.jpg|||9935e97370436583===../../images/dolce-vita-6ml-main.jpg|||5686e6b0cba0f273===../../images/dolce-vita-10ml-main.jpg|||ff9468aacf2cbc82===../../images/oriental-oud-comparison.jpg|||65e9c4e9ce3f7fbd===../../images/rose-milk-comparison.jpg|||98b6cc41a069baa6===../../uploads/3-combo-image-1-03a59c.jpg">
+    const WHATSAPP_NUMBER = '8801325996717';
+    const CART_KEY = 'azra_cart_v1';
+    let currentLang = 'en';
+
+    const catalog = [
+      { id: 'oriental-oud', name: 'Oriental Oud', env: 'bg-env-olive', img6ml: 'https://lh3.googleusercontent.com/aida/ALJJyrADlAflW-gc1g5APlm62Es9t6TpjSqg-DnS6vTbQ74UinK-asQa767KfsNonX2KZQjfzYEcGZIRXLYdOs3O4xSDJv9QaVZ5P8A8Yw08g75HEuri-q4wh8lA8k2MM4whinrGbL8j5i_BfFReNplEswkNFkAr7wU_iUJ0Qa1UTfxS4nozVRFMn6tdAq7c4TMGU4vtlNokhUzXj3axtgGKtTe_S42jBX-TmrOJHntMa6xNYfQ2iyLZ4S7gUXK8ij3U6g', img10ml: 'https://lh3.googleusercontent.com/aida/ALJJyrDV6FcVNtowBf9c0RHTyrg6rORZ7KU4IWSG3mTbUuIe54EGipYVJ4KS5bKzTspFldhZ_BmyxfgkiM3SK8Wn-GKyAccNYtT-BZhHOdC0yvXwvGf5tL8kufkrnwr5QeLMk94mNv72LYYOip_DAzF_dGrL_tKLlqv1TxNrw_068rexZS0pvx_qpzI6nGcuKhHCT92Ujdx9JB3UhkHPQ2kEuvxV2jsYDiSSVur0tkRAXvciNHQlN-a9ceiM-vJvjod2Ci8', price: 399 },
+      { id: 'oud-noor', name: 'Oud Noor', env: 'bg-env-stone', img6ml: 'https://lh3.googleusercontent.com/aida/ALJJyrCCizwGk8k1VPZmQW6TPVgc0mDej5AeND8b7UvwQS1Zsd4rbYm_JZZzc6yAfRMWgcKlyle5693X3bA-bPuSPFHwTksKBUTR-k2r5E2emv_m9krR_g2nu5C6IWBICmj0CtoAIy5YOP2xF-uaKrIURYuJ1i63ob-SDqN88WYBZHLLrCx0i0H9rLdNbh6Hoo_Ndp4YugWWu0NTwLNV81pUVacFM_3nhaYiZ-lncHFEaaV2p24ivWwyVXxpjtdY', img10ml: 'https://lh3.googleusercontent.com/aida/ALJJyrA2T0_U5n0OvC_m5mP2knK2YY6_-_8oMWkOYw1oCvTuzwtXLnaNB2ihsWfTSav8ACX7n51DUXlH2VPBmeu8JiGeFPo6ICwUflFDSh-mX6oFMOn4NGJi6d-wox59DgtnjLI8oKy0asV-zAZu3nXI9SW6leOtd_T-abFv7ZVv0mKrW-cARzxcpry1AYW5ih-_Y68yLan4v1hSgg_5YJMyfDRdf0aIxCSOItPVFfsqR1GqkQBbHCsSse4g8fAp', price: 399 },
+      { id: 'rose-milk', name: 'Rose Milk', env: 'bg-env-rose', img6ml: 'https://lh3.googleusercontent.com/aida/ALJJyrDSnBHXbBlK44g7EYDDxEc-ne_TS6aOu6nKWtLkUFEqQQLWIR0UiCM8cmJhH5CHR3C6U_ZJRX2UtjzIdwQiaojCzFddBpbY_tmBjDNV_pve-PgnG2B5BmMuZCEnRDa9i8SanP0B-ImrWpCJcUbyjS4fH2AQ0XFQQ_PpMLtDwO_M1f_9WD0T5e4NC3kjUxtyrk6jKQAvciGEX91vvHPHiHGLILalRJ1hegwyXjvsrvzIwtWxKJ3nmBTA2gpJ4Q', img10ml: 'https://lh3.googleusercontent.com/aida/ALJJyrAn7SoHNST-WYZSoAVblfDLgupjl4bmIl6FEqjxFn_2J2rUNnElmfKuMlKd-jWCmVnaDOFwbIgGqwxbmpxeWwVoMwkcUVIXWQgZ3ek6mgxptQuAMQENzODZp6v6QlA-2V88NvjFHzx_rJqYiQYw9ZuqazTYYEyovEugwNZ19wrsi9VcP9OCtfqPXBQGszSDtzS3F66m7C-Po2XA1oxvURl8mQIDm4zt4bIvxon-IxBDiG8CYfaVfgarNLcxqg', price: 399 },
+      { id: 'hugo-boss', name: 'Hugo Boss', env: 'bg-env-sage', img6ml: 'https://lh3.googleusercontent.com/aida/ALJJyrApKjl3QvVgfC4IOuJ-7r5C9o2bx00oDHV-tsU51tzcNf-3KHffGiOcocTj65UgQQy52pKI80FC66lCpxK2U4pM6qtmzVL-GUzfATtxdAKjl07XRGJs-O79-sd0wCB8f50k4DSP3Jd9bs7cZ6l8EZhxO82q0k0qZgRVrUHDPIGt0J5YjQLaj_8hAH2I-mS6Du1w_Mz5W33T2jgxTdmfD9lTPl8-D0gfLw8AW05XYUdWxuCrpqt1FOrlh7VPrA', img10ml: 'https://lh3.googleusercontent.com/aida/ALJJyrCLmCh_GM4fua9ra_mgtKD-tqqhPg5CXuRriRV4xfGrvLTZsQqDA7av-Bj-tH3B05JpCCBPZcUyASqwCHae4a1mn3Mevwv1vooumBlMQ1m1UAk56teHGZQ4xO2gqhmLUmJEwsL8AEUxZIYAv-r5Pr5m_Y11OrD6u-tqXLCzwPf7J9RXziftbNsekonB3mRHbSCbRyWG7x9571G9h68X9g-TnW-05aPVvAVBRmgbZz-Z3rHirENJ7BUpZT2UqSI', price: 399 },
+      { id: 'dolce-vita', name: 'Dolce Vita', env: 'bg-env-sand', img6ml: 'https://lh3.googleusercontent.com/aida/ALJJyrD3j1WO-DaPV1w979q9nqYjjEIVtKEXnmPlGEyDoua_-v5IuD0G5EkeuO-WbrYt1cyph_ywkOnHsIdbUoMveQjWwzFIcPk6vmWjPdpJ0j8azDsFqJveBJAdrGPgTfg1oYy-yp5V2oz1TbKrMQmKp4SkO5MAjmar2jhrdUIeoUKMrsw0L9oMPESya3HZkfzdRUA9gx9dGQUW9_49Sf9w0ojPo16gvJoqdLVWPeIp36GIxFljEaic7pwOPxWsFo8', img10ml: 'https://lh3.googleusercontent.com/aida/ALJJyrAez-x2TVaI-pPRVJnZ2Ej76XpR9iuGBYBZnuwB4BR4yv53Vcz-hoHfhNOVyvEdzuVLa_lNzbM5Cth6YBwAzyY_518F5JrcRjR5C7_uJ1oH3kG0qjkhU7y_6K79LwW_U8tT9r4NwEudevOiD1hHrEv6m-6RRpdN7dX60Cj2X57REuaiCFOwfKRNfwgj9Fqm4j4OkZ7q5OTx0bQkqwBdlpXah4OHs3n8h6EtoX6RpGAVip6M-GNHv1w7wJn7OxZQ', price: 399 }
+    ];
+
+    const combos = [
+      { id: 'combo-oud-duo', name: 'Oud Duo', descEn: 'Oriental Oud + Oud Noor', descBn: 'Oriental Oud + Oud Noor', price: 749, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6LLUue2BoqcF7qNxnMewePpIasW8-Oi3VO02Fk168aIHnPfgXsOv0x9LW2E_i2v0Fp3kG-puA60sbqrNXEPbE1Xtx_MXyWIz4hc5UiinzNw_BdWnap6C4x7-1lhBmX_w9eSbUcd9lixQwotlvEs4T2s8S7aTwyP4vadpxfHKOI8yt6lwvdG6ly59R7fEZ0O2XdXfF1FqsxWywiygfK2zlWK33FRLcFP9Xi9BRUGmYCuTUGBS3ZSWXbm52A2s_cKPR', env: 'bg-env-olive' },
+      { id: 'combo-rose-oud', name: 'Rose & Oud', descEn: 'Rose Milk + Oriental Oud', descBn: 'Rose Milk + Oriental Oud', price: 749, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsU05BIE3ryeXWlz-JaSCDyZq98jGEprKLMqmlVX8gsygMRNlijbAKU8z481FGa_805SYD2er81vRjty78kaaSWdyutAU5vgsXz8dEBmMNyGLKXAMdkWufo8jxxhtEa5vN2zB6V6NkaoyO8jriSc00MjXhuBs2sjxRsxQOcZTbAh4EAlwlOh1oWKWUmGhzTKdOaX-YFirdC7GJtOrtt9NlILyKsd_zqNfNnas2wb5pgJFtSvfo3Iu0M4YH9_c4', env: 'bg-env-rose' },
+      { id: 'combo-all-5', name: 'All 5 Collection', descEn: 'All five fragrances', descBn: 'পাঁচটি সুগন্ধি একসাথে', price: 1649, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDZu17EhWV6pQWo1SjB17oKsYs1YJ1ReV-sGwB5ZD8EWTYynIeEweL25bRUPecL_NYXRBCvhN1DeovajC3U4lx1_cevn73fedVD8s3FgpixpTE7fMjlieUDL7uzHH_Ranwld4_VNcQr-Xub1V_kdI-XBUcEQdiZ6rcmnYJGNJOluhT5ZITw2CVmEmb0_HeLnyGPJ8f9g0gXnet_rGqFru3RUBlErGaBk9NysGNBFZhJJk6fOCcCy2Z8NFI', env: 'bg-env-stone' }
+    ];
+
+    const addState = {
+      'oriental-oud': { size: '10ml', qty: 1 },
+      'oud-noor': { size: '10ml', qty: 1 },
+      'rose-milk': { size: '10ml', qty: 1 },
+      'hugo-boss': { size: '10ml', qty: 1 },
+      'dolce-vita': { size: '10ml', qty: 1 }
+    };
+
+    const i18n = {
+      en: {
+        checkout_eyebrow: 'Website Order — Cash on Delivery', checkout_title: 'Complete Your Order',
+        cart_heading: 'Your Selection', add_more_heading: 'Add More Fragrances',
+        add_more_sub: 'Add any 6ml or 10ml bottle or combo without leaving checkout.',
+        combos_label: 'Curated Combos', customer_heading: 'Delivery Details',
+        label_name: 'Full Name', label_phone: 'Phone Number', label_area: 'Delivery Area', label_address: 'Full Delivery Address',
+        area_select: 'Select delivery area...', area_inside: 'Inside Dhaka — Tk 60', area_outside: 'Outside Dhaka — Tk 120',
+        summary_heading: 'Order Summary', subtotal_label: 'Subtotal', delivery_label: 'Delivery Charge', total_label: 'Total',
+        btn_place_cod: 'Place COD Order', btn_wa_assist: 'Order / Ask via WhatsApp',
+        cod_note: 'Pay in cash upon delivery. Orders are finalized once confirmed by our team.',
+        order_submitted_title: 'Order Request Received',
+        order_submitted_body: 'Your Cash on Delivery request has been submitted. Our team will contact you to confirm your order and delivery.',
+        footer_note: 'All individual fragrances Tk 399. Cash on Delivery available.',
+        empty_cart: 'Your selection is empty. Choose a fragrance below to add it to your order.'
+      },
+      bn: {
+        checkout_eyebrow: 'ওয়েবসাইট অর্ডার — ক্যাশ অন ডেলিভারি', checkout_title: 'অর্ডার সম্পন্ন করুন',
+        cart_heading: 'আপনার নির্বাচিত আইটেম', add_more_heading: 'আরও সুগন্ধি যোগ করুন',
+        add_more_sub: 'চেকআউট না ছেড়েই ৬ মিলি বা ১০ মিলি বোতল অথবা কম্বো যোগ করুন।',
+        combos_label: 'কিউরেটেড কম্বো', customer_heading: 'ডেলিভারি তথ্য',
+        label_name: 'পূর্ণ নাম', label_phone: 'ফোন নম্বর', label_area: 'ডেলিভারি এলাকা', label_address: 'সম্পূর্ণ ডেলিভারি ঠিকানা',
+        area_select: 'ডেলিভারি এলাকা নির্বাচন করুন...', area_inside: 'ঢাকার ভেতরে — ৬০ টাকা', area_outside: 'ঢাকার বাইরে — ১২০ টাকা',
+        summary_heading: 'অর্ডার সারাংশ', subtotal_label: 'সাবটোটাল', delivery_label: 'ডেলিভারি চার্জ', total_label: 'সর্বমোট',
+        btn_place_cod: 'COD অর্ডার সাবমিট করুন', btn_wa_assist: 'হোয়াটসঅ্যাপে সহায়তা নিন',
+        cod_note: 'ডেলিভারির সময় নগদ টাকায় পরিশোধ করুন। আমাদের টিম কনফার্ম করার পর অর্ডার চূড়ান্ত হবে।',
+        order_submitted_title: 'অর্ডার অনুরোধ গৃহীত হয়েছে',
+        order_submitted_body: 'আপনার ক্যাশ অন ডেলিভারি অনুরোধ জমা হয়েছে। আমাদের টিম শীঘ্রই যোগাযোগ করবে।',
+        footer_note: 'প্রতিটি একক সুগন্ধি ৩৯৯ টাকা। ক্যাশ অন ডেলিভারি সুবিধা রয়েছে।',
+        empty_cart: 'কোনো আইটেম নির্বাচিত নেই। নিচ থেকে পছন্দের সুগন্ধি যোগ করুন।'
+      }
+    };
+
+    function readCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function writeCart(items) {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
+    let cart = readCart();
+
+    function saveAndRender() {
+      writeCart(cart);
+      renderCart();
+      renderSummary();
+    }
+
+    function updateCartQty(idx, delta) {
+      if (!cart[idx]) return;
+      const next = cart[idx].qty + delta;
+      if (next <= 0) cart.splice(idx, 1);
+      else cart[idx].qty = Math.min(10, next);
+      saveAndRender();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveAndRender();
+    }
+
+    function addProductToCart(id) {
+      const p = catalog.find(x => x.id === id);
+      const st = addState[id];
+      if (!p || !st) return;
+      const key = `${p.id}-${st.size}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) existing.qty = Math.min(10, existing.qty + st.qty);
+      else cart.push({ key, id: p.id, name: p.name, size: st.size, price: p.price, qty: st.qty, img: st.size === '6ml' ? p.img6ml : p.img10ml, env: p.env });
+      st.qty = 1;
+      saveAndRender();
+      renderAddMore();
+    }
+
+    function addComboToCart(comboId) {
+      const c = combos.find(x => x.id === comboId);
+      if (!c) return;
+      const existing = cart.find(item => item.key === c.id);
+      if (existing) existing.qty = Math.min(10, existing.qty + 1);
+      else cart.push({ key: c.id, id: c.id, name: c.name, size: currentLang === 'en' ? 'Curated Set' : 'কিউরেটেড সেট', price: c.price, qty: 1, img: c.img, env: c.env });
+      saveAndRender();
+    }
+
+    function setAddSize(id, size) { addState[id].size = size; renderAddMore(); }
+    function changeAddQty(id, delta) { addState[id].qty = Math.max(1, Math.min(10, addState[id].qty + delta)); renderAddMore(); }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-item-count').textContent = currentLang === 'en' ? `${totalQty} ${totalQty === 1 ? 'item' : 'items'}` : `${totalQty}টি আইটেম`;
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant">${i18n[currentLang].empty_cart}</p>`;
+        return;
+      }
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant last:border-b-0 last:pb-0">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-12 h-14 ${item.env || 'bg-env-stone'} p-1 flex items-center justify-center shrink-0">
+                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface">${item.name}</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">${item.size} · Tk ${item.price}</p>
+              </div>
+            </div>
+            <button type="button" onclick="removeCartItem(${idx})" aria-label="Remove ${item.name}" class="text-light-on-surface-variant p-1">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" onclick="updateCartQty(${idx}, -1)" aria-label="Decrease quantity" class="w-8 h-8 inline-flex items-center justify-center border border-light-outline rounded-sm font-mono text-mono-sm">−</button>
+              <span class="w-7 text-center font-mono text-mono-sm tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateCartQty(${idx}, 1)" aria-label="Increase quantity" class="w-8 h-8 inline-flex items-center justify-center border border-light-outline rounded-sm font-mono text-mono-sm">+</button>
+            </div>
+            <span class="font-body text-title-md text-light-on-surface tabular-nums">Tk ${(item.price * item.qty).toLocaleString('en-US')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAddMore() {
+      document.getElementById('add-more-products').innerHTML = catalog.map(p => {
+        const st = addState[p.id];
+        const img = st.size === '6ml' ? p.img6ml : p.img10ml;
+        return `
+          <div class="p-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-12 ${p.env} p-1 flex items-center justify-center shrink-0">
+                  <img src="${img}" alt="${p.name} ${st.size}" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <p class="font-headline text-title-md text-light-on-surface">${p.name}</p>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Tk ${p.price}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="setAddSize('${p.id}', '6ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${st.size === '6ml' ? 'bg-light-primary text-light-on-primary border-light-primary' : 'border-light-outline text-light-on-surface'}">6ml</button>
+                <button type="button" onclick="setAddSize('${p.id}', '10ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${st.size === '10ml' ? 'bg-light-primary text-light-on-primary border-light-primary' : 'border-light-outline text-light-on-surface'}">10ml</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="changeAddQty('${p.id}', -1)" aria-label="Decrease ${p.name} quantity" class="w-8 h-8 inline-flex items-center justify-center border border-light-outline rounded-sm font-mono text-mono-sm">−</button>
+                <span class="w-6 text-center font-mono text-mono-sm tabular-nums">${st.qty}</span>
+                <button type="button" onclick="changeAddQty('${p.id}', 1)" aria-label="Increase ${p.name} quantity" class="w-8 h-8 inline-flex items-center justify-center border border-light-outline rounded-sm font-mono text-mono-sm">+</button>
+              </div>
+              <button type="button" onclick="addProductToCart('${p.id}')" class="px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
+                ${currentLang === 'en' ? 'Add' : 'যোগ করুন'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('add-more-combos').innerHTML = combos.map(c => `
+        <div class="p-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-headline text-title-md text-light-on-surface">${c.name}</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Tk ${c.price.toLocaleString('en-US')}</p>
+          </div>
+          <button type="button" onclick="addComboToCart('${c.id}')" class="px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
+            ${currentLang === 'en' ? 'Add' : 'যোগ করুন'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderSummary() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const area = document.getElementById('delivery-area').value;
+      const deliveryFee = area === 'inside' ? 60 : area === 'outside' ? 120 : null;
+      document.getElementById('summary-lines').innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span>${item.name} (${item.size}) × ${item.qty}</span>
+          <span class="tabular-nums">Tk ${(item.price * item.qty).toLocaleString('en-US')}</span>
+        </div>
+      `).join('');
+      document.getElementById('summary-subtotal').textContent = `Tk ${subtotal.toLocaleString('en-US')}`;
+      document.getElementById('summary-delivery').textContent = deliveryFee === null
+        ? (currentLang === 'en' ? 'Select area' : 'এলাকা বাছাই করুন')
+        : `Tk ${deliveryFee}`;
+      document.getElementById('summary-total').textContent = `Tk ${(deliveryFee === null ? subtotal : subtotal + deliveryFee).toLocaleString('en-US')}`;
+    }
+
+    function submitCodOrder() {
+      const errEl = document.getElementById('checkout-error');
+      const okEl = document.getElementById('checkout-success');
+      errEl.classList.add('hidden');
+      okEl.classList.add('hidden');
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const area = document.getElementById('delivery-area').value;
+      const address = document.getElementById('cust-address').value.trim();
+      if (cart.length === 0) {
+        errEl.textContent = currentLang === 'en' ? 'Please add at least one fragrance before placing an order.' : 'অর্ডার করতে অনুগ্রহ করে অন্তত একটি সুগন্ধি যোগ করুন।';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!name || !phone || !area || !address) {
+        errEl.textContent = currentLang === 'en' ? 'Please fill in your name, phone number, delivery area, and full address.' : 'অনুগ্রহ করে নাম, ফোন নম্বর, ডেলিভারি এলাকা এবং সম্পূর্ণ ঠিকানা পূরণ করুন।';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      okEl.classList.remove('hidden');
+    }
+
+    function assistWhatsApp() {
+      const itemsText = cart.length > 0 ? cart.map(i => `${i.name} (${i.size}) x${i.qty} — Tk ${(i.price * i.qty).toLocaleString('en-US')}`).join(', ') : 'Assistance with an AZRA order';
+      const msg = currentLang === 'en' ? `Hello AZRA, I would like to place/confirm my order: ${itemsText}.` : `হ্যালো AZRA, আমি আমার অর্ডার সম্পর্কে জানতে/অর্ডার করতে চাই: ${itemsText}।`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('lang-toggle-label').textContent = lang === 'en' ? 'বাংলা' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      renderCart();
+      renderAddMore();
+      renderSummary();
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'bn' : 'en');
+    });
+
+    renderCart();
+    renderAddMore();
+    renderSummary();
+  </script>
+
+
+</body></html>

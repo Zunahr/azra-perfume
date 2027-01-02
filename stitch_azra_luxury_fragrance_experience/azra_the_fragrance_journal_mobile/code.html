@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AZRA Fragrance Journal — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'env-ivory': '#F7F4EE',
+        'env-olive': '#EAECE4',
+        'env-stone': '#EDE7DE',
+        'env-rose': '#F2E5E2',
+        'env-sage': '#E4EAE4',
+        'env-sand': '#F3ECE0',
+        'env-charcoal': '#2B2A27',
+        'on-env-charcoal': '#F7F0E5',
+        'light-primary': '#424837',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5A604E',
+        'light-on-primary-container': '#D4DAC4',
+        'light-secondary': '#785651',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDD0C8',
+        'light-on-secondary-container': '#795751',
+        'light-tertiary': '#404937',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#57614D',
+        'light-on-tertiary-container': '#D1DBC3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F4EE',
+        'light-on-background': '#1E1B15',
+        'light-surface': '#F7F4EE',
+        'light-surface-dim': '#E0D9CE',
+        'light-surface-bright': '#FFF8F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF3E7',
+        'light-surface-container': '#F4EDE2',
+        'light-surface-container-high': '#EFE7DC',
+        'light-surface-container-highest': '#E9E2D7',
+        'light-on-surface': '#1E1B15',
+        'light-surface-variant': '#E3E3D9',
+        'light-on-surface-variant': '#464840',
+        'light-outline': '#76786F',
+        'light-outline-variant': '#C7C7BD',
+        'light-inverse-surface': '#333029',
+        'light-inverse-on-surface': '#F7F0E5',
+        'light-inverse-primary': '#C3C9B3',
+        'dark-primary': '#C3C9B3',
+        'dark-on-primary': '#2D3223',
+        'dark-primary-container': '#5A604E',
+        'dark-on-primary-container': '#D4DAC4',
+        'dark-secondary': '#E9BCB5',
+        'dark-on-secondary': '#452925',
+        'dark-secondary-container': '#61413C',
+        'dark-on-secondary-container': '#D9AEA8',
+        'dark-tertiary': '#C0CAB2',
+        'dark-on-tertiary': '#2A3322',
+        'dark-tertiary-container': '#57614D',
+        'dark-on-tertiary-container': '#D1DBC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130D',
+        'dark-on-background': '#E9E2D7',
+        'dark-surface': '#16130D',
+        'dark-surface-dim': '#16130D',
+        'dark-surface-bright': '#3C3931',
+        'dark-surface-container-lowest': '#100E08',
+        'dark-surface-container-low': '#1E1B15',
+        'dark-surface-container': '#221F19',
+        'dark-surface-container-high': '#2D2A23',
+        'dark-surface-container-highest': '#38342D',
+        'dark-on-surface': '#E9E2D7',
+        'dark-surface-variant': '#464840',
+        'dark-on-surface-variant': '#C7C7BD',
+        'dark-outline': '#909188',
+        'dark-outline-variant': '#464840',
+        'dark-inverse-surface': '#E9E2D7',
+        'dark-inverse-on-surface': '#333029',
+        'dark-inverse-primary': '#5B614F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'title-sm': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-swap': '420ms',
+        'surface-enter': '360ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-swap': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-swap': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Commissioner:wght@400;500&amp;family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-env-ivory text-light-on-surface antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-40 bg-env-ivory border-b border-light-outline-variant">
+      <div class="px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../azra-mobile/AzraExhibitionMobile.html" class="font-headline text-headline-sm tracking-widest text-light-on-surface" data-design-text-token="headline-sm">AZRA</a>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../azra-mobile/AzraExhibitionMobile.html#collection" class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Store</a>
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="w-10 h-10 inline-flex items-center justify-center rounded-sm border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Masthead -->
+      <section class="bg-env-ivory px-gutter-lg pt-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-sm">
+          <p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">AZRA Publication · Issue 01</p>
+          <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+            The AZRA Fragrance Journal
+          </h1>
+          <p class="font-headline text-headline-lg-mobile italic text-light-on-surface-variant" data-design-text-token="headline-lg-mobile">
+            Stories Behind the Scent.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty pt-gutter-xs" data-design-text-token="body-md">
+            Quiet essays on fragrance craft, composition, humidity, and personal ritual—written for curious wearers across Bangladesh.
+          </p>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm" role="tablist" aria-label="Filter essays">
+            <button type="button" role="tab" aria-selected="true" data-cat="all" onclick="filterJournal(&#39;all&#39;)" class="journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-light-primary text-light-on-primary border border-light-primary">All (8)</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="origins" onclick="filterJournal(&#39;origins&#39;)" class="journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border border-light-outline text-light-on-surface">Origins</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="theory" onclick="filterJournal(&#39;theory&#39;)" class="journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border border-light-outline text-light-on-surface">Theory</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="wear" onclick="filterJournal(&#39;wear&#39;)" class="journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border border-light-outline text-light-on-surface">Climate &amp; Wear</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="guidance" onclick="filterJournal(&#39;guidance&#39;)" class="journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border border-light-outline text-light-on-surface">Guidance</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Article Stack -->
+      <section class="bg-env-ivory px-gutter-lg py-gutter-xl">
+        <div class="flex flex-col gap-section">
+
+          <!-- 01 -->
+          <article data-category="origins" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-five-fragrances-mobile/FiveFragrancesMobile.html" class="block bg-env-olive p-gutter-md">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img src="images/image_1.png" alt="Five glass perfume bottles on travertine stone" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">01 · Origins</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+              <a href="../journal-five-fragrances-mobile/FiveFragrancesMobile.html">The Stories Behind Five Famous Fragrances</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Why certain scent profiles endure across decades and how five distinct lineages shape the AZRA collection.
+            </p>
+            <a href="../journal-five-fragrances-mobile/FiveFragrancesMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 02 -->
+          <article data-category="origins" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-how-made-mobile/HowPerfumeIsMadeMobile.html" class="block bg-env-stone p-gutter-md">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="images/image_2.png" alt="Sage glass bottle beside marble mortar and rose petals" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">02 · General Craft</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">7 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-how-made-mobile/HowPerfumeIsMadeMobile.html">How Perfume Is Made: From Fragrance Materials to the Finished Spray</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              An overview of classical perfumery—how raw aromatic materials become a wearable spray.
+            </p>
+            <a href="../journal-how-made-mobile/HowPerfumeIsMadeMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 03 -->
+          <article data-category="origins" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-azra-prepared-mobile/HowAzraPreparedMobile.html" class="block bg-env-sand p-gutter-md">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="images/image_3.png" alt="Amber pipette bottle and blotter strips on travertine" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">03 · The House</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-azra-prepared-mobile/HowAzraPreparedMobile.html">How AZRA&#39;s Inspired Fragrances Are Prepared</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              What &#34;inspired fragrance&#34; means at AZRA—our independent 6ml and 10ml editions without false heritage claims.
+            </p>
+            <a href="../journal-azra-prepared-mobile/HowAzraPreparedMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 04 -->
+          <article data-category="theory" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-notes-mobile/TopHeartBaseNotesMobile.html" class="block bg-env-stone p-gutter-md">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img src="images/image_4.png" alt="Three glass vessels catching morning light" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">04 · Scent Theory</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-notes-mobile/TopHeartBaseNotesMobile.html">Understanding Top, Heart and Base Notes</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              How evaporation rates create the three-act architecture of a fragrance on skin.
+            </p>
+            <a href="../journal-notes-mobile/TopHeartBaseNotesMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 05 -->
+          <article data-category="wear" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-layering-mobile/LayeringSpraysMobile.html" class="block bg-env-rose p-gutter-md">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="images/image_5.png" alt="Two glass bottles on rippled amber glass" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">05 · Ritual &amp; Wear</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-layering-mobile/LayeringSpraysMobile.html">How to Layer Spray Fragrances Without Overpowering Them</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Where to place heavier base-forward scents versus lighter florals so they converse rather than collide.
+            </p>
+            <a href="../journal-layering-mobile/LayeringSpraysMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 06 -->
+          <article data-category="wear" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-humidity-mobile/BangladeshHumidityMobile.html" class="block bg-env-sage p-gutter-md">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="images/image_6.png" alt="Mist droplets on sage glass bottle" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">06 · Climate</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-humidity-mobile/BangladeshHumidityMobile.html">Fragrance in Bangladesh&#39;s Humidity</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              How Dhaka&#39;s warm monsoon air amplifies projection and why 6ml pocket editions matter.
+            </p>
+            <a href="../journal-humidity-mobile/BangladeshHumidityMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 07 -->
+          <article data-category="theory" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-combine-oud-mobile/CombineOudFloralFreshMobile.html" class="block bg-env-olive p-gutter-md">
+              <div class="aspect-square overflow-hidden">
+                <img src="images/image_7.png" alt="Agarwood chips, rose petals, and citrus leaves" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">07 · Composition</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-combine-oud-mobile/CombineOudFloralFreshMobile.html">Combining Oud, Floral and Fresh Fragrances</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Building a balanced wardrobe across deep woody warmth, soft rose, and crisp daytime freshness.
+            </p>
+            <a href="../journal-combine-oud-mobile/CombineOudFloralFreshMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- 08 -->
+          <article data-category="guidance" class="journal-article-item flex flex-col gap-gutter-sm">
+            <a href="../journal-choosing-mobile/ChoosingInspiredMobile.html" class="block bg-env-rose p-gutter-md">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img src="images/image_8.png" alt="Clear glass spray bottle on dusty rose ceramic slab" class="w-full h-full object-cover">
+              </div>
+            </a>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm">08 · Guidance</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 min read</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+              <a href="../journal-choosing-mobile/ChoosingInspiredMobile.html">Choosing an Inspired Fragrance</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Selecting by occasion, climate, and bottle size (6ml or 10ml at Tk 399) without guesswork.
+            </p>
+            <a href="../journal-choosing-mobile/ChoosingInspiredMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary underline underline-offset-4">
+              <span data-design-text-token="label-md">Read Essay</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Return to Store Band -->
+      <section class="bg-env-charcoal text-on-env-charcoal px-gutter-lg py-section">
+        <div class="flex flex-col gap-gutter-md">
+          <p class="font-mono text-mono-sm uppercase tracking-widest text-dark-on-surface-variant" data-design-text-token="mono-sm">The Five Editions</p>
+          <h2 class="font-headline text-headline-lg-mobile text-on-env-charcoal" data-design-text-token="headline-lg-mobile">Explore the AZRA Collection</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">All five fragrances are available in 6ml and 10ml editions at Tk 399 each.</p>
+          <a href="../azra-mobile/AzraExhibitionMobile.html#collection" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg">
+            <span data-design-text-token="label-lg">Return to Exhibition</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-env-ivory border-t border-light-outline-variant px-gutter-lg py-gutter-lg flex flex-col items-center gap-gutter-sm text-center">
+      <a href="../azra-mobile/AzraExhibitionMobile.html" class="font-headline text-headline-sm tracking-widest text-light-on-surface" data-design-text-token="headline-sm">AZRA</a>
+      <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">The AZRA Fragrance Journal · Bangladesh</p>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="bg-light-surface text-light-on-surface p-gutter-lg max-w-xs w-full h-full m-0">
+    <header class="flex items-center justify-between mb-gutter-xl">
+      <h2 id="drawer-title" class="font-headline text-headline-sm tracking-widest" data-design-text-token="headline-sm">AZRA</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close menu" class="w-10 h-10 inline-flex items-center justify-center rounded-full border border-light-outline-variant">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-lg">
+      <a href="../azra-mobile/AzraExhibitionMobile.html" class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Exhibition</a>
+      <a href="../azra-mobile/AzraExhibitionMobile.html#collection" class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Shop</a>
+      <a href="../azra-mobile/AzraExhibitionMobile.html#combos" class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Combos</a>
+      <a href="#top" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="font-body text-title-lg text-light-primary underline underline-offset-4" data-design-text-token="title-lg">Journal</a>
+    </nav>
+  </dialog>
+
+  <script>
+    function filterJournal(category) {
+      const tabs = document.querySelectorAll('.journal-tab');
+      tabs.forEach(tab => {
+        const active = tab.getAttribute('data-cat') === category;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.className = active
+          ? 'journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-light-primary text-light-on-primary border border-light-primary'
+          : 'journal-tab px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border border-light-outline text-light-on-surface';
+      });
+      const items = document.querySelectorAll('.journal-article-item');
+      items.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        item.hidden = !(category === 'all' || itemCat === category);
+      });
+    }
+  </script>
+
+
+</body></html>
