@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { cart, committedQuantity } from "../scripts/cart-store.js";
 import { comboFromPrice, selectedComboPrice } from "../functions/lib/pricing.js";
-import { catalogueView, loadCatalogue, submitOrderRequest } from "./order-request.js";
+import { catalogueView, loadCatalogue, normalizePhone, submitOrderRequest } from "./order-request.js";
 import "./checkout.css";
 
 const copy = {
@@ -160,12 +160,12 @@ export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "lo
           {deliveryCharge != null && <div><dt>{t.total}</dt><dd>{money(subtotal + deliveryCharge)}</dd></div>}</dl>
       </section>
       <form className="checkout-panel checkout-form" onSubmit={submit}><p className="checkout-kicker">02 / DELIVERY</p><h2>{t.details}</h2>
-        {[['name','name',120],['phone','phone',11],['address','address',500]].map(([field, key, maxLength]) => <label key={field}>{t[key]}<input required maxLength={maxLength} value={customer[field]} onChange={(event) => update(field, event.target.value)} inputMode={field === "phone" ? "tel" : undefined} /></label>)}
+        {[['name','name',120],['phone','phone',11],['address','address',500]].map(([field, key, maxLength]) => <label key={field}>{t[key]}<input required maxLength={field === "phone" ? 24 : maxLength} value={customer[field]} onChange={(event) => update(field, field === "phone" ? normalizePhone(event.target.value) : event.target.value)} type={field === "phone" ? "tel" : "text"} autoComplete={field === "address" ? "street-address" : field === "phone" ? "tel" : "name"} placeholder={field === "phone" ? "01XXXXXXXXX" : undefined} /></label>)}
         <label>{t.area}{catalogue?.settings?.deliveryAreas?.length ? <select required value={customer.area} onChange={(event) => update("area", event.target.value)}><option value=""></option>{catalogue.settings.deliveryAreas.map((area) => <option key={area} value={area}>{area}</option>)}</select> : <input required maxLength="80" value={customer.area} onChange={(event) => update("area", event.target.value)} />}</label>
         <label>{t.note}<textarea maxLength="500" value={customer.note} onChange={(event) => update("note", event.target.value)} /></label>
         <div id="turnstile-widget" aria-label="Cloudflare Turnstile"></div>
         <p className="privacy-note">{t.privacy}</p>
-        <p className="checkout-cod">{t.cod} · {t.deliveryNote}</p>
+        <p className="checkout-cod">{t.cod}{deliveryCharge == null && ` · ${t.deliveryNote}`}</p>
         <button className="checkout-primary" disabled={busy || !items.length || !catalogue}>{busy ? t.placing : t.place}</button>
         {catalogue?.settings?.showWhatsAppButton !== false && catalogue?.settings?.whatsappNumber && <a className="checkout-secondary" href={`https://wa.me/${catalogue.settings.whatsappNumber}?text=${encodeURIComponent(priced.map((item) => `${item.label}${item.type === "product" ? ` ${item.sizeMl}ml` : ""} x${item.quantity}`).join("; "))}`} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
       </form>

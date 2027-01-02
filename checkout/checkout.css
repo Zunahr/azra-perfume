@@ -65,3 +65,7 @@ h2 { font: 400 28px Georgia, serif; margin: 0 0 22px; }
 .checkout-cod { margin: 0; color: #626359; font-size: 12px; }
 .checkout-secondary { display: block; border: 1px solid #aaa99d; color: #282922; text-align: center; text-decoration: none; }
 @media (max-width: 767px) { .checkout-shell { width: calc(100% - 28px); padding: 16px 0 40px; } .checkout-grid { grid-template-columns: 1fr; gap: 14px; } .checkout-grid > .checkout-panel:last-child { position: static; } .checkout-panel { padding: 20px; } .checkout-shell > h1 { margin-bottom: 24px; } .checkout-add-more { padding: 14px; } .checkout-fragrance { grid-template-columns: 44px minmax(0,1fr) auto; gap: 8px; } .checkout-fragrance img { width: 44px; height: 54px; } .checkout-fragrance label { flex-wrap: wrap; } .checkout-combos { grid-template-columns: 1fr; } .cart-line { align-items: flex-start; } }
+.checkout-combos article > div { display: grid; gap: 4px; }
+.checkout-combos label { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; }
+.checkout-combos label input { width: 18px; height: 18px; margin: 0; }
+.checkout-combos label select { margin-left: auto; border: 1px solid #bbb8ad; background: #fff; padding: 5px 7px; color: inherit; }

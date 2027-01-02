@@ -38,3 +38,9 @@ export async function submitOrderRequest({
     }
   }
 }
+
+// Accepts 01…, +880 1…, spaces, dashes and Bangla digits; returns the local 11-digit form.
+export function normalizePhone(input) {
+  return String(input).replace(/[০-৯]/g, (digit) => "০১২৩৪৫৬৭৮৯".indexOf(digit))
+    .replace(/\D/g, "").replace(/^88(?=0)/, "").slice(0, 11);
+}
