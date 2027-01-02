@@ -129,7 +129,9 @@ ${cards}
 // "Shop" opens the all-perfumes page on the homepage and product pages.
 for (const path of ["index.html", ...catalogue.products.map((p) => `products/${p.id}/index.html`)]) {
   const html = await readFile(path, "utf8");
-  await writeFile(path, html.replace(/<a [^>]*data-i18n="nav_shop"[^>]*>/g, (tag) => tag.replace(/href="[^"]*"/, 'href="/products/"')));
+  // Show the public names; ids and URLs are unchanged.
+  const named = html.replace(/Hugo Boss/g, "Sage Reserve").replace(/Dolce Vita/g, "Golden Reverie");
+  await writeFile(path, named.replace(/<a [^>]*data-i18n="nav_shop"[^>]*>/g, (tag) => tag.replace(/href="[^"]*"/, 'href="/products/"')));
 }
 const { articles } = await import("./journal-content.mjs");
 const urls = ["https://azraperfume.com/", "https://azraperfume.com/products/", ...catalogue.products.map((product) => `https://azraperfume.com/products/${product.id}`), "https://azraperfume.com/journal/", ...articles.map((article) => `https://azraperfume.com/journal/${article.slug}/`)];

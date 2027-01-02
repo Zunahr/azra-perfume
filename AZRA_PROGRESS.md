@@ -1,7 +1,8 @@
 # Consistency work: where we are
 
 - [x] All-perfumes page at /products/ (Stitch layout, existing site photos); "Shop" links to it
-- [ ] One name everywhere: rename /products/hugo-boss to sage-reserve and dolce-vita to golden-reverie, with redirects
+- [x] Visible names: Sage Reserve and Golden Reverie on product pages
+- [ ] Web addresses: rename /products/hugo-boss to sage-reserve and dolce-vita to golden-reverie, with redirects
 - [ ] Buying path: card, product page, checkout with "add more perfumes"; website order first, WhatsApp second
 - [ ] Same delivery, payment, price and scent wording on every page (including Journal)
 - [ ] Final SEO check
