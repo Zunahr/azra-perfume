@@ -318,7 +318,9 @@ const response = await fetch("/api/catalog", { headers: { accept: "application/j
     updateLanguage();
   } catch (error) {
     console.error("AZRA product catalogue unavailable", error);
-    document.querySelectorAll("main").forEach((main) => { main.innerHTML = "<p>Catalogue temporarily unavailable. Please try again.</p>"; });
+    document.querySelectorAll("main").forEach((main) => {
+      main.insertAdjacentHTML("afterbegin", '<p role="alert">Live prices and stock could not load. Please refresh the page.</p>');
+    });
   }
 }
 

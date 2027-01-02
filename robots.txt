@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /checkout/
 Disallow: /api/
+Allow: /api/catalog
 
 Sitemap: https://azraperfume.com/sitemap.xml
