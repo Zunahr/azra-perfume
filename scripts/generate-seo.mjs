@@ -94,18 +94,21 @@ const cardCopy = {
   "hugo-boss": "Dry sage and bergamot over cedar and musk.",
   "dolce-vita": "Bergamot, neroli and jasmine with amber and vanilla."
 };
+const t = (en, bn) => `<span data-bn="${bn}">${en}</span>`;
+const cardBn = {"oriental-oud":"অ্যাম্বার ও ধোঁয়াটে কাঠের ওপর উষ্ণ, ঝাঁঝালো ডার্ক উদ।","oud-noor":"কমলা ফুল, প্লাম ও মাস্কের সাথে কোমল উদ।","rose-milk":"কোমল গোলাপের পাপড়ি ও দুধেল ভ্যানিলা ক্রিম।","hugo-boss":"সিডার ও মাস্কের ওপর শুকনো সেজ ও বার্গামট।","dolce-vita":"অ্যাম্বার ও ভ্যানিলার সাথে বার্গামট, নেরোলি ও জেসমিন।"};
 const price = (p, size) => `Tk ${p.variants.find((v) => v.sizeMl === size).priceBdt.toLocaleString("en-US")}`;
 const cards = catalogue.products.map((p, i) => `<li class="${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}"><a href="/products/${urlSlug(p.id)}" class="h-full flex flex-col gap-gutter-md p-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-sm hover:border-light-primary">
 <img src="/assets/products/${p.id}/${p.id}-pair.webp" alt="${p.name.en} 6ml and 10ml bottles" class="w-full aspect-[4/3] object-cover" ${i < 2 ? "" : 'loading="lazy"'}>
 <h2 class="font-headline text-headline-md" style="font-size:24px;line-height:30px">${p.name.en}</h2>
-<p class="font-body text-body-md text-light-on-surface-variant flex-1">${cardCopy[p.id]}</p>
+<p class="font-body text-body-md text-light-on-surface-variant flex-1">${t(cardCopy[p.id], cardBn[p.id])}</p>
 <p class="font-mono text-mono-sm border-t border-light-outline-variant pt-gutter-md">6ml · ${price(p, 6)} &nbsp; | &nbsp; 10ml · ${price(p, 10)}</p>
-<span class="text-center py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg">View &amp; order</span>
+<span class="text-center py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg">${t("View &amp; order", "দেখুন ও অর্ডার করুন")}</span>
 </a></li>`).join("\n");
 const listUrl = "https://azraperfume.com/products/";
 const listTitle = "All AZRA Perfumes, 6ml & 10ml | Price in Bangladesh";
 const listDescription = "See all five AZRA perfumes: Oriental Oud, Oud Noor, Rose Milk, Sage Reserve and Golden Reverie. 6ml and 10ml sprays with prices.";
 const listSchema = { "@context": "https://schema.org", "@type": "CollectionPage", name: listTitle, url: listUrl, mainEntity: { "@type": "ItemList", itemListElement: catalogue.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name.en, url: `https://azraperfume.com/products/${urlSlug(p.id)}` })) } };
+const footNav = () => nav.replaceAll("text-label-lg", "text-label-md");
 const nav = [["Shop", "/products/"], ["Combos", "/#combos"], ["About", "/#about"], ["Journal", "/journal/"]].map(([n, h]) => `<a class="font-body text-label-lg" href="${h}">${n}</a>`).join("");
 await writeFile("products/index.html", `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -117,15 +120,17 @@ await writeFile("products/index.html", `<!doctype html>
 <link href="/assets/site.css" rel="stylesheet">
 <script type="application/ld+json">${escapeJson(listSchema)}</script></head>
 <body class="bg-env-ivory text-light-on-surface">
-<header class="border-b border-light-outline-variant"><div class="max-w-[1280px] mx-auto px-gutter-md py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"><a class="font-headline text-headline-sm tracking-widest" href="/">AZRA</a><nav aria-label="Primary" class="flex gap-gutter-lg">${nav}</nav></div></header>
+<header class="border-b border-light-outline-variant"><div class="max-w-[1280px] mx-auto px-gutter-md py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"><a class="font-headline text-headline-sm tracking-widest" href="/">AZRA</a><nav aria-label="Primary" class="flex gap-gutter-lg">${nav}</nav><button type="button" id="lang" class="font-label text-label-lg border border-light-outline-variant rounded-sm px-gutter-md py-1">বাংলা</button></div></header>
 <main class="max-w-[1280px] mx-auto px-gutter-md py-section">
-<div class="text-center max-w-[560px] mx-auto mb-section"><h1 class="font-display text-display-lg-mobile md:text-display-md mb-gutter-md">The Fragrance Collection</h1><p class="font-body text-body-lg text-light-on-surface-variant">Five perfumes, each in 6ml and 10ml. Cash on delivery. Delivery: Tk 60 inside Chittagong, Tk 120 outside.</p></div>
+<div class="text-center max-w-[560px] mx-auto mb-section"><h1 class="font-display text-display-lg-mobile md:text-display-md mb-gutter-md">${t("The Fragrance Collection", "সুগন্ধি সংগ্রহ")}</h1><p class="font-body text-body-lg text-light-on-surface-variant">${t("Five perfumes, each in 6ml and 10ml. Cash on delivery. Delivery: Tk 60 inside Chittagong, Tk 120 outside.", "পাঁচটি পারফিউম, ৬ml ও ১০ml। ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ: চট্টগ্রামের ভেতরে ৬০ টাকা, বাইরে ১২০ টাকা।")}</p><a href="#collection" class="inline-block mt-gutter-lg px-gutter-lg py-gutter-md border border-light-primary rounded-sm font-label text-label-lg">${t("Explore the Collection ↓", "সংগ্রহ দেখুন ↓")}</a></div>
+<div id="collection" class="flex flex-wrap items-end justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-lg mb-gutter-lg"><h2 class="font-headline text-headline-md">${t("Five fragrances. Five distinct expressions.", "পাঁচটি সুগন্ধি। পাঁচটি আলাদা প্রকাশ।")}</h2><p class="font-mono text-mono-sm">6ml · ${price(catalogue.products[0], 6)} | 10ml · ${price(catalogue.products[0], 10)}</p></div>
 <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-lg">
 ${cards}
 </ul>
-<p class="text-center mt-section"><a class="underline font-label text-label-lg" href="/journal/">Read the fragrance journal</a></p>
+<section class="mt-section p-gutter-lg border border-light-outline-variant rounded-sm bg-light-surface-container-lowest flex flex-wrap items-center justify-between gap-gutter-lg"><div class="max-w-[640px]"><h2 class="font-headline text-headline-md mb-gutter-md">${t("Stories behind the scent, from raw craft to daily wear.", "সুগন্ধির পেছনের গল্প, তৈরি থেকে প্রতিদিনের ব্যবহার।")}</h2><p class="font-body text-body-md">${t("Read how our sprays are prepared, how notes unfold in humid weather, and how to choose a scent.", "আমাদের স্প্রে কীভাবে তৈরি হয়, আর্দ্র আবহাওয়ায় নোট কেমন লাগে এবং কীভাবে সুগন্ধি বাছবেন, পড়ুন।")}</p></div><a class="px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg" href="/journal/">${t("Discover the Fragrance Journal", "জার্নাল পড়ুন")}</a></section>
 </main>
-<footer class="border-t border-light-outline-variant py-gutter-lg text-center font-body text-label-md">AZRA Perfume · 6ml and 10ml sprays</footer>
+<footer class="border-t border-light-outline-variant py-gutter-lg text-center font-body text-label-md"><nav aria-label="Footer" class="flex justify-center gap-gutter-lg mb-gutter-md">${footNav()}</nav>AZRA Perfume · 6ml and 10ml sprays</footer>
+<script>const b=document.getElementById("lang");let bn=false;b.onclick=()=>{bn=!bn;for(const el of document.querySelectorAll("[data-bn]")){el.dataset.en??=el.textContent;el.textContent=bn?el.dataset.bn:el.dataset.en}document.documentElement.lang=bn?"bn":"en";b.textContent=bn?"English":"বাংলা"}</script>
 </body></html>
 `);
 
